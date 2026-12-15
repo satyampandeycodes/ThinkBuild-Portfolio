@@ -3,6 +3,7 @@ import { ArrowDown, MapPin } from 'lucide-react';
 import { journeyChapters } from '../data/portfolioData';
 
 const GlobeScene = lazy(() => import('./GlobeScene'));
+const DESKTOP_QUERY = '(min-width: 1024px)';
 
 function supportsWebGL() {
   try {
@@ -21,7 +22,7 @@ export default function Journey() {
   const progressRef = useRef(null);
   const [active, setActive] = useState(0);
   const [desktop, setDesktop] = useState(
-    () => window.matchMedia('(min-width: 1024px)').matches
+    () => window.matchMedia(DESKTOP_QUERY).matches
   );
   const [reduced, setReduced] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -30,7 +31,7 @@ export default function Journey() {
   const [webgl] = useState(supportsWebGL);
 
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 1024px)');
+    const media = window.matchMedia(DESKTOP_QUERY);
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onMedia = () => setDesktop(media.matches);
     const onMotion = () => setReduced(motion.matches);
@@ -54,7 +55,7 @@ export default function Journey() {
           observer.disconnect();
         }
       },
-      { rootMargin: '700px 0px' }
+      { rootMargin: '500px 0px' }
     );
     observer.observe(section);
     return () => observer.disconnect();
@@ -132,10 +133,6 @@ export default function Journey() {
                 One city, <em>so far.</em>
               </h2>
             </div>
-            <p className="journey-note">
-              Nashik is the only pin on this map today. The first chapter is a country view,
-              the middle two sit in Nashik, and the last pin is deliberately unplaced.
-            </p>
           </header>
 
           <div className="journey-body">

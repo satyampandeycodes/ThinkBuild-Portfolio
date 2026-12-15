@@ -28,14 +28,16 @@ export default function About() {
 
             <Reveal className="about-portrait" delay={0.08}>
               <figure className="portrait">
-                <img
-                  src={profileImg}
-                  alt="Portrait of Satyam Pandey"
-                  loading="lazy"
-                  decoding="async"
-                  width="400"
-                  height="517"
-                />
+                <span className="portrait-media">
+                  <img
+                    src={profileImg}
+                    alt="Portrait of Satyam Pandey"
+                    loading="lazy"
+                    decoding="async"
+                    width="400"
+                    height="517"
+                  />
+                </span>
                 <figcaption className="portrait-caption mono">
                   <span>Nashik, MH</span>
                   <span>2026</span>

@@ -68,25 +68,25 @@ export const about = {
 
 /**
  * The atlas chapters. Coordinates are documented places only:
- * the India country view, Nashik (university and internship), and the
- * deliberately open "next" chapter. No invented cities.
+ * Uttar Pradesh (home and school years), Nashik (university and internship),
+ * and the deliberately open "next" chapter. No invented cities.
  */
 export const journeyChapters = [
   {
-    id: 'india',
+    id: 'uttar-pradesh',
     index: '01',
     kicker: 'Foundations',
-    period: 'Foundation',
-    title: 'India',
+    period: 'School years',
+    title: 'Uttar Pradesh',
     subtitle: 'Where the foundation was laid.',
-    place: 'India · country view',
-    coordinates: [20.5937, 78.9629],
-    zoom: 3.05,
-    pin: false,
+    place: 'Basti, Uttar Pradesh',
+    coordinates: [26.8, 82.74],
+    zoom: 2.52,
+    pin: true,
     country: true,
     description:
-      'Schooling at Saraswati Vidya Mandir, where Class X finished at 93.66% and Class XII at 76.33%. The technical foundation came from core Java, data structures and databases; NPTEL coursework includes Business and Sustainable Development from IIT Bombay.',
-    highlights: ['Class X — 93.66%', 'Class XII — 76.33%', 'NPTEL · IIT Bombay'],
+      'Basti, Uttar Pradesh is home. Schooling at Saraswati Vidya Mandir, where Class X finished at 93.66% and Class XII at 76.33%. The technical foundation came from core Java, data structures and databases; NPTEL coursework includes Business and Sustainable Development from IIT Bombay.',
+    highlights: ['Basti, Uttar Pradesh', 'Class X — 93.66%', 'Class XII — 76.33%'],
   },
   {
     id: 'university',
@@ -220,21 +220,13 @@ export const projectsData = [
     year: '2026',
     role: 'Full-stack · Backend-led',
     description:
-      'A BookMyShow-inspired booking platform: browse movies, pick a show and seats, confirm a ticket. I built the Spring Boot backend end to end, then connected an AI-assisted interface to it.',
-    backendPoints: [
-      'Built 5 REST controllers and 9 endpoints covering movies, shows, theatres, profiles and bookings.',
-      'Modelled 6 JPA entities and wrote JPQL seat queries for availability and reservation checks.',
-      'Enforced booking rules inside @Transactional service methods — duplicate-seat rejection, totals and cancellation.',
-      'Centralised failures with @RestControllerAdvice: 404 for missing records, 409 for unavailable seats, 400 for invalid requests.',
-      'Packaged the service as a multi-stage Docker image on Java 21, backed by MySQL.',
+      'A full-stack movie booking platform: browse movies, pick a show and seats, confirm a ticket.',
+    points: [
+      'Backend built by me in Java and Spring Boot: REST endpoints for movies, shows, theatres, profiles and bookings.',
+      'MySQL schema modelled with Spring Data JPA; seat availability and booking rules enforced in transactional service methods.',
+      'The interface was built with AI assistance and connected to the API for the full booking flow.',
     ],
-    frontendPoints: [
-      'Used AI-assisted tooling to build the booking interface, from showtime selection to seat confirmation.',
-      'Connected the interface to the REST API so the full booking flow runs end to end.',
-    ],
-    transparency:
-      'The interface was built with AI assistance. The backend architecture, business rules and API integration are my own work.',
-    tech: ['Java 21', 'Spring Boot', 'Spring Data JPA', 'Hibernate', 'MySQL', 'REST', 'Docker', 'JavaScript'],
+    tech: ['Java 21', 'Spring Boot', 'Spring Data JPA', 'MySQL', 'REST', 'Docker', 'AI-assisted UI'],
     links: [
       { label: 'Live site', href: LINKS.movieverse, external: true },
       { label: 'Backend source', href: LINKS.backendRepo, external: true },
@@ -248,23 +240,31 @@ export const projectsData = [
       },
       url: 'movieverse-satyam.vercel.app',
     },
-    architecture: {
-      title: 'Booking request — layer map',
-      url: 'POST /api/v1/bookings/shows/{showId}',
-      layers: [
-        { name: 'Client', tech: 'AI-assisted UI · fetch', detail: 'JSON request' },
-        { name: 'Controller', tech: '@RestController', detail: 'Binds and validates' },
-        { name: 'Service', tech: '@Service · @Transactional', detail: 'Booking rules' },
-        { name: 'Repository', tech: 'JpaRepository · JPQL', detail: 'Seat queries' },
-        { name: 'Database', tech: 'MySQL · InnoDB', detail: 'ACID commit' },
-      ],
-    },
-    proof: [
-      { value: '9', label: 'REST endpoints' },
-      { value: '6', label: 'JPA entities' },
-      { value: '5', label: 'Controllers' },
-      { value: '1', label: 'Docker image' },
+  },
+  {
+    id: 'thinkbuild',
+    number: '02',
+    name: 'ThinkBuild',
+    subtitle: 'The company website, rebuilt with the team.',
+    year: '2026 — Present',
+    role: 'Company website',
+    description:
+      'The official ThinkBuild website: a clearer page structure, stronger visual hierarchy and a more consistent interface across the company’s services and products. Built during my internship with the company heads and design feedback from the team.',
+    points: [
+      'Restructured the official website alongside the company heads, tightening page hierarchy and navigation.',
+      'Implemented team design feedback across layouts, components and responsive states.',
+      'Contributed to 4–5 internship projects while working with React components.',
     ],
+    tech: ['React', 'Responsive UI', 'Component structure', 'Design feedback'],
+    links: [{ label: 'Live site', href: LINKS.thinkbuild, external: true }],
+    media: {
+      type: 'images',
+      main: {
+        src: '/projects/thinkbuild-hero.webp',
+        alt: 'ThinkBuild website homepage with a dark hero section and service navigation',
+      },
+      url: 'thinkbuild.in',
+    },
   },
 ];
 

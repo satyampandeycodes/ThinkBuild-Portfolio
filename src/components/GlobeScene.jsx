@@ -27,7 +27,13 @@ import { journeyChapters } from '../data/portfolioData';
 
 const RADIUS = 1;
 const FRONT = new Vector3(0, 0, 1);
+const X_AXIS = new Vector3(1, 0, 0);
+const Y_AXIS = new Vector3(0, 1, 0);
 const DEG = Math.PI / 180;
+
+/** Nearest equivalent angle so the globe always takes the short way round. */
+const shortestAngle = (from, to) =>
+  to + Math.PI * 2 * Math.round((from - to) / (Math.PI * 2));
 
 const latLonToVector = (lat, lon, radius = RADIUS) => {
   const phi = (90 - lat) * DEG;
@@ -250,13 +256,16 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
     const { group: countryLines, material: countryMaterial } = indiaLines(RADIUS * 1.004);
     worldGroup.add(countryLines);
 
-    const pinPosition = latLonToVector(
-      journeyChapters[1].coordinates[0],
-      journeyChapters[1].coordinates[1],
-      RADIUS
-    );
+    const pinPosition = new Vector3();
 
     const pin = new Group();
+    pinPosition.copy(
+      latLonToVector(
+        journeyChapters[0].coordinates[0],
+        journeyChapters[0].coordinates[1],
+        RADIUS
+      )
+    );
     pin.position.copy(pinPosition);
     pin.quaternion.setFromUnitVectors(FRONT, pinPosition.clone().normalize());
     worldGroup.add(pin);
@@ -305,9 +314,11 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
     const anchor = new Vector3();
     const projected = new Vector3();
 
-    let targetQuaternion = new Quaternion();
+    let targetYaw = 0;
+    let targetPitch = 0;
+    let currentYaw = 0;
+    let currentPitch = 0;
     let targetDistance = 4.2;
-    let targetAutoSpin = true;
     let currentDistance = 4.2;
     let autoYaw = 0;
     let dragYaw = 0;
@@ -322,41 +333,64 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
     let last = 0;
     let frame = 0;
 
+    const pitchQuat = new Quaternion();
+    const yawQuat = new Quaternion();
+
+    /**
+     * North-up orientation: yaw about Y centres the longitude, pitch about X
+     * centres the latitude. Building the rotation this way (instead of a
+     * shortest-arc quaternion to the point) guarantees the map is never
+     * rolled sideways or upside down.
+     */
+    const applyOrientation = () => {
+      pitchQuat.setFromAxisAngle(X_AXIS, currentPitch);
+      yawQuat.setFromAxisAngle(Y_AXIS, currentYaw);
+      worldGroup.quaternion.copy(pitchQuat).multiply(yawQuat);
+    };
+
     const applyStep = (next, snap = false) => {
       step = Math.max(0, Math.min(journeyChapters.length - 1, next));
       const chapter = journeyChapters[step];
 
-      targetQuaternion = new Quaternion().setFromUnitVectors(
-        latLonToVector(chapter.coordinates[0], chapter.coordinates[1], 1).normalize(),
-        FRONT
+      targetYaw = shortestAngle(
+        currentYaw,
+        -Math.PI / 2 - chapter.coordinates[1] * DEG
       );
+      targetPitch = chapter.coordinates[0] * DEG;
       targetDistance = mobile ? chapter.zoom + 0.35 : chapter.zoom;
-      targetAutoSpin = step === 0 || step === 3;
 
-      const showPin = step === 1 || step === 2;
+      const showPin = Boolean(chapter.pin);
+      if (showPin) {
+        pinPosition.copy(
+          latLonToVector(chapter.coordinates[0], chapter.coordinates[1], RADIUS)
+        );
+        pin.position.copy(pinPosition);
+        pin.quaternion.setFromUnitVectors(FRONT, pinPosition.clone().normalize());
+      }
       pin.visible = showPin;
-      pinDot.material.opacity = showPin ? 1 : 0.38;
       pulse.visible = showPin;
       halo.visible = showPin;
       countryMaterial.opacity = step === 0 ? 0.78 : step === 3 ? 0.4 : 0.22;
       label.style.display = step === 3 ? 'none' : 'block';
 
       anchor.copy(
-        step === 0
-          ? latLonToVector(chapter.coordinates[0], chapter.coordinates[1], RADIUS)
-          : pinPosition
+        showPin
+          ? pinPosition
+          : latLonToVector(chapter.coordinates[0], chapter.coordinates[1], RADIUS)
       );
 
       label.textContent =
         step === 0
-          ? 'India · country view'
+          ? 'Uttar Pradesh · 26.8000° N 82.7400° E'
           : step === 1 || step === 2
             ? 'Nashik · 20.0110° N 73.7903° E'
             : 'Next coordinate · open';
       labelAlpha = 1;
 
       if (snap || reducedRef.current) {
-        worldGroup.quaternion.copy(targetQuaternion);
+        currentYaw = targetYaw;
+        currentPitch = targetPitch;
+        applyOrientation();
         currentDistance = targetDistance;
         autoYaw = 0;
         dragYaw = 0;
@@ -395,12 +429,9 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
 
       elapsed += dt;
 
-      if (targetAutoSpin && !dragging) {
-        autoYaw += 0.05 * dt;
-      } else {
-        const nearest = Math.round(autoYaw / (Math.PI * 2)) * Math.PI * 2;
-        autoYaw = damp(autoYaw, nearest, 2.4, dt || 1);
-      }
+      /* Very slow, constant yaw drift — the globe never looks frozen, but the
+         north-up orientation is untouched because it only spins about Y. */
+      if (!dragging) autoYaw += 0.018 * dt;
       autoGroup.rotation.y = autoYaw;
 
       if (!dragging) {
@@ -409,10 +440,10 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
         dragGroup.rotation.set(dragPitch, dragYaw, 0);
       }
 
-      worldGroup.quaternion.slerp(
-        targetQuaternion,
-        reducedRef.current ? 1 : 1 - Math.exp(-3.4 * (dt || 0.016))
-      );
+      const ease = reducedRef.current ? 1 : 1 - Math.exp(-3.4 * (dt || 0.016));
+      currentYaw += (targetYaw - currentYaw) * ease;
+      currentPitch += (targetPitch - currentPitch) * ease;
+      applyOrientation();
 
       currentDistance = damp(currentDistance, targetDistance, 2.6, dt || 1);
       camera.position.x = pointer.x * 0.05;
@@ -527,6 +558,15 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
 
     resize();
     applyStep(stepRef.current, true);
+    /* On first arrival, ease the zoom into the focus instead of snapping. */
+    if (!reducedRef.current) {
+      currentYaw = targetYaw;
+      currentPitch = targetPitch;
+      applyOrientation();
+      currentDistance = targetDistance + 1.1;
+      camera.position.set(0, 0, currentDistance);
+      renderer.render(scene, camera);
+    }
     start();
 
     apiRef.current = {

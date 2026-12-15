@@ -110,10 +110,6 @@ export default function Contact() {
                 <span className="lbl">Location</span>
                 <span>Nashik, Maharashtra · open to relocate</span>
               </div>
-              <div className="contact-detail">
-                <span className="lbl">Phone</span>
-                <a href={`tel:${LINKS.phoneHref}`}>{LINKS.phone}</a>
-              </div>
               {SOCIALS.filter((social) => social.label !== 'Email').map((social) => (
                 <div className="contact-detail" key={social.label}>
                   <span className="lbl">{social.label}</span>

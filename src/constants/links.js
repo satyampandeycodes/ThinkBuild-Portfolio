@@ -6,8 +6,6 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/satyam-pandey-87b190337',
   leetcode: 'https://leetcode.com/u/Satyampandeysp06/',
   email: 'satyampandey.sp18@gmail.com',
-  phone: '+91 95696 71854',
-  phoneHref: '+919569671854',
   location: 'Nashik, Maharashtra',
   locationNote: 'Open to relocate',
 
