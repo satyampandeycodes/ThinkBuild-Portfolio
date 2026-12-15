@@ -79,7 +79,7 @@ export default function Contact() {
       <div className="wrap">
         <Reveal>
           <SectionHeading
-            index="07"
+            index="08"
             label="Contact"
             title="Let's talk."
             note="Open to Java backend internships and entry-level roles, and always up for a conversation about systems, APIs or code."
@@ -244,6 +244,16 @@ export default function Contact() {
             )}
           </Reveal>
         </div>
+
+        <Reveal className="contact-closing" delay={0.05}>
+          <p className="contact-closing-line">
+            Let&rsquo;s build something <em>that holds.</em>
+          </p>
+          <div className="contact-closing-foot mono">
+            <span>08 / Contact</span>
+            <span>Nashik, IN · 2026</span>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

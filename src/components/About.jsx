@@ -7,7 +7,7 @@ import { LINKS } from '../constants/links';
 
 export default function About() {
   return (
-    <section id="about" className="section-paper paper section-pad">
+    <section id="about" className="section-paper paper section-pad about">
       <div className="wrap">
         <Reveal>
           <SectionHeading
@@ -18,63 +18,71 @@ export default function About() {
           />
         </Reveal>
 
-        <div className="about-lead">
-          <Reveal className="about-statement" as="p">
-            I care about the parts of a product that <em>never show up in a screenshot</em> — the service layer,
-            the query, the transaction that has to hold.
-          </Reveal>
+        <div className="about-story">
+          <div className="about-sticky">
+            <Reveal as="p" className="about-statement">
+              {about.statement[0]}
+              <br />
+              <em>{about.statement[1]}</em>
+            </Reveal>
+
+            <Reveal className="about-portrait" delay={0.08}>
+              <figure className="portrait">
+                <img
+                  src={profileImg}
+                  alt="Portrait of Satyam Pandey"
+                  loading="lazy"
+                  decoding="async"
+                  width="400"
+                  height="517"
+                />
+                <figcaption className="portrait-caption mono">
+                  <span>Nashik, MH</span>
+                  <span>2026</span>
+                </figcaption>
+              </figure>
+              <p className="about-signature">Satyam</p>
+            </Reveal>
+          </div>
+
+          <div className="about-copy">
+            {about.paragraphs.map((paragraph, index) => (
+              <Reveal as="div" className="about-para" key={paragraph.slice(0, 24)} delay={0.02}>
+                <span className="about-para-index mono">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <p>{paragraph}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
 
-        <div className="about-body">
-          <Reveal className="about-narrative" delay={0.05}>
-            {about.paragraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-            <p className="about-signature">Satyam</p>
-          </Reveal>
-
-          <Reveal className="about-aside" delay={0.12}>
-            <figure className="portrait">
-              <img
-                src={profileImg}
-                alt="Portrait of Satyam Pandey"
-                loading="lazy"
-                decoding="async"
-                width="400"
-                height="517"
-              />
-              <figcaption className="portrait-caption mono">
-                <span>Nashik, MH</span>
-                <span>2026</span>
-              </figcaption>
-            </figure>
-
-            <dl className="about-facts">
-              {about.facts.map((fact) => (
-                <div className="about-fact" key={fact.label}>
-                  <dt className="mono">{fact.label}</dt>
-                  <dd>
-                    {fact.value}
-                    <span>{fact.sub}</span>
-                  </dd>
-                </div>
-              ))}
-              <div className="about-fact">
-                <dt className="mono">Find me</dt>
-                <dd style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px' }}>
-                  <a className="text-link" href={LINKS.github} target="_blank" rel="noopener noreferrer">
-                    GitHub
-                    <ArrowUpRight size={12} aria-hidden="true" />
-                  </a>
-                  <a className="text-link" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
-                    LinkedIn
-                    <ArrowUpRight size={12} aria-hidden="true" />
-                  </a>
+        <Reveal className="about-facts-wrap" delay={0.04}>
+          <dl className="about-facts">
+            {about.facts.map((fact) => (
+              <div className="about-fact" key={fact.label}>
+                <dt className="mono">{fact.label}</dt>
+                <dd>
+                  {fact.value}
+                  <span>{fact.sub}</span>
                 </dd>
               </div>
-            </dl>
-          </Reveal>
-        </div>
+            ))}
+            <div className="about-fact">
+              <dt className="mono">Find me</dt>
+              <dd className="about-find">
+                <a className="text-link" href={LINKS.github} target="_blank" rel="noopener noreferrer">
+                  GitHub
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+                <a className="text-link" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </Reveal>
       </div>
     </section>
   );

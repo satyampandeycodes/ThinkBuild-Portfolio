@@ -1,40 +1,16 @@
-import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { useRef } from 'react';
+import { ArrowUpRight, ArrowRight, Server, Sparkles } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import Reveal from './Reveal';
+import useParallax from '../hooks/useParallax';
 import { projectsData } from '../data/portfolioData';
 
-function ProjectMedia({ media }) {
-  if (media.type === 'layers') {
-    return (
-      <div className="layer-panel">
-        <div className="layer-panel-head mono">
-          <span>{media.title}</span>
-          <span>{media.url}</span>
-        </div>
-        <div className="layer-panel-body">
-          <div className="layer-flow">
-            {media.layers.map((layer, index) => (
-              <div
-                className={`layer${layer.name === 'Database' ? ' is-db' : ''}`}
-                key={layer.name}
-              >
-                <span className="lnum">{String(index + 1).padStart(2, '0')}</span>
-                <span className="lname">{layer.name}</span>
-                <span className="ltech">{layer.tech}</span>
-              </div>
-            ))}
-          </div>
-          <div className="layer-panel-foot">
-            <span>Controller → Service → Repository → DTO</span>
-            <span>@Transactional</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
+function ProjectFrame({ media }) {
+  const frameRef = useRef(null);
+  useParallax(frameRef);
 
   return (
-    <div className="project-frame">
+    <div className="project-frame mv-frame" ref={frameRef}>
       <div className="project-chrome">
         <span className="dot" />
         <span className="dot" />
@@ -54,68 +30,131 @@ function ProjectMedia({ media }) {
 }
 
 export default function Projects() {
+  const project = projectsData[0];
+
   return (
-    <section id="projects" className="section-dark section-pad">
+    <section id="projects" className="section-dark section-pad projects">
       <div className="wrap">
         <Reveal>
           <SectionHeading
-            index="04"
+            index="05"
             label="Selected work"
-            title="Things I've built."
-            note="Two live products and the backend service behind one of them — including the parts that only exist in code."
+            title="Built backend-first."
+            note="One project, shown end to end: the Spring Boot service I wrote, and the interface connected to it."
           />
         </Reveal>
 
-        {projectsData.map((project) => (
-          <article className="project" key={project.id}>
-            <Reveal className="project-media" delay={0.04}>
-              <ProjectMedia media={project.media} />
-            </Reveal>
+        <article className={`mv ${project.id}`}>
+          <Reveal className="mv-head">
+            <p className="project-role mono">
+              <span className="idx">{project.number}</span>
+              <span aria-hidden="true">/</span>
+              <span>{project.role}</span>
+              <span aria-hidden="true">·</span>
+              <span>{project.year}</span>
+            </p>
 
-            <Reveal className="project-body" delay={0.1}>
-              <p className="project-role mono">
-                <span className="idx">{project.number}</span>
-                <span aria-hidden="true">/</span>
-                <span>{project.role}</span>
-                <span aria-hidden="true">·</span>
-                <span>{project.year}</span>
+            <h3 className="mv-title">
+              {project.name}
+              <span aria-hidden="true">.</span>
+            </h3>
+            <p className="mv-sub">{project.subtitle}</p>
+            <p className="mv-desc">{project.description}</p>
+
+            <div className="mv-links">
+              {project.links.map((link) => (
+                <a
+                  key={link.label}
+                  className="text-link"
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.label}
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal className="mv-media" delay={0.06}>
+            <ProjectFrame media={project.media} />
+            <p className="mv-media-cap mono">
+              <span className="dot" aria-hidden="true" />
+              Live · {project.media.url}
+            </p>
+          </Reveal>
+
+          <Reveal as="dl" className="mv-stats" delay={0.04}>
+            {project.proof.map((item) => (
+              <div className="mv-stat" key={item.label}>
+                <dt className="mono">{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </Reveal>
+
+          <div className="mv-split">
+            <Reveal className="mv-panel mv-backend">
+              <p className="mv-kicker mono">
+                <Server size={13} strokeWidth={1.8} aria-hidden="true" />
+                Primary contribution — Backend
               </p>
-
-              <h3 className="project-title">{project.name}</h3>
-              <p className="project-subtitle">{project.subtitle}</p>
-              <p className="project-desc">{project.description}</p>
-
-              <ul className="project-points">
-                {project.points.map((point) => (
+              <h4 className="mv-h">The service is the part I built.</h4>
+              <ul className="mv-points">
+                {project.backendPoints.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
               </ul>
-
-              <div className="tag-row">
-                {project.tech.map((item) => (
-                  <span className="tag" key={item}>
-                    {item}
-                  </span>
-                ))}
-              </div>
-
-              <div className="project-links">
-                {project.links.map((link) => (
-                  <a
-                    key={link.label}
-                    className="text-link"
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {link.label}
-                    <ArrowUpRight size={13} aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
             </Reveal>
-          </article>
-        ))}
+
+            <Reveal className="mv-panel mv-frontend" delay={0.06}>
+              <p className="mv-kicker mono">
+                <Sparkles size={13} strokeWidth={1.8} aria-hidden="true" />
+                Secondary — Interface
+              </p>
+              <h4 className="mv-h">Connected, not claimed.</h4>
+              <ul className="mv-points">
+                {project.frontendPoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <p className="mv-transparency">{project.transparency}</p>
+            </Reveal>
+          </div>
+
+          <Reveal className="mv-arch" delay={0.04}>
+            <div className="mv-arch-head mono">
+              <span>{project.architecture.title}</span>
+              <span className="mv-arch-url">{project.architecture.url}</span>
+            </div>
+            <ol className="mv-arch-flow">
+              {project.architecture.layers.map((layer, index) => (
+                <li className={`mv-layer${layer.name === 'Database' ? ' is-db' : ''}`} key={layer.name}>
+                  <span className="mv-layer-index mono">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="mv-layer-name">{layer.name}</span>
+                  <span className="mv-layer-tech mono">{layer.tech}</span>
+                  <span className="mv-layer-detail">{layer.detail}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="mv-arch-foot mono">
+              <span>Request → validation → transaction → commit</span>
+              <span>@Transactional · 404 / 409 / 400</span>
+            </div>
+          </Reveal>
+
+          <Reveal className="mv-tech" delay={0.03}>
+            <p className="mono">Stack</p>
+            <div className="tag-row">
+              {project.tech.map((item) => (
+                <span className="tag" key={item}>
+                  {item}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        </article>
 
         <Reveal className="projects-foot" delay={0.05}>
           <p className="mono">More repositories</p>

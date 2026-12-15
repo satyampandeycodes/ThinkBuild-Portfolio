@@ -8,7 +8,7 @@ export default function Skills() {
       <div className="wrap">
         <Reveal>
           <SectionHeading
-            index="03"
+            index="04"
             label="Stack"
             title="The tools I reach for."
             note="Grouped by where they sit in the stack. No percentage bars — just the things I have actually worked with."

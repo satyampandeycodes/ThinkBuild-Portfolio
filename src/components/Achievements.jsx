@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import Reveal from './Reveal';
+import CountUp from './CountUp';
 import {
   achievementStats,
   certifications,
@@ -14,7 +15,7 @@ export default function Achievements() {
       <div className="wrap">
         <Reveal>
           <SectionHeading
-            index="06"
+            index="07"
             label="Achievements"
             title="Consistency, measured."
             note="Problem-solving practice, certifications and the events I have helped run."
@@ -24,10 +25,7 @@ export default function Achievements() {
         <div className="stats-grid">
           {achievementStats.map((stat, index) => (
             <Reveal className="stat" key={stat.label} delay={index * 0.06}>
-              <p className="stat-value">
-                {stat.value}
-                <span>{stat.suffix}</span>
-              </p>
+              <CountUp value={stat.value} suffix={stat.suffix} />
               <p className="stat-label">{stat.label}</p>
               <p className="stat-sub mono">{stat.sub}</p>
             </Reveal>

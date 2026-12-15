@@ -1,4 +1,4 @@
-import { ArrowRight, Download, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowDown, Download, ArrowUpRight } from 'lucide-react';
 import RequestTrace from './RequestTrace';
 import Reveal from './Reveal';
 import { LINKS, SOCIALS } from '../constants/links';
@@ -41,6 +41,10 @@ export default function Hero() {
                   B.Tech CSE &rsquo;28
                 </p>
                 <p className="hero-summary">{personalInfo.shortIntro}</p>
+                <a className="hero-journey-link mono" href="#journey">
+                  Career atlas
+                  <ArrowDown size={12} strokeWidth={1.8} aria-hidden="true" />
+                </a>
               </div>
 
               <div className="hero-actions">
