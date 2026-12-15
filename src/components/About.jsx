@@ -1,70 +1,80 @@
-import { personalInfo } from '../data/portfolioData';
+import { ArrowUpRight } from 'lucide-react';
+import SectionHeading from './SectionHeading';
+import Reveal from './Reveal';
+import profileImg from '../assets/profile.jpg';
+import { about } from '../data/portfolioData';
 import { LINKS } from '../constants/links';
 
 export default function About() {
-  const quickFacts = [
-    { label: "Academic Standing", value: "8.64 / 10 CGPA", sub: "Sandip University, Nashik" },
-    { label: "LeetCode Milestone", value: "210+ Problems Solved", sub: "Data Structures & Algorithms" },
-    { label: "Primary Direction", value: "Java Backend Development", sub: "Spring Boot, JPA & MySQL" },
-    { label: "Current Location", value: "Nashik, Maharashtra", sub: "Open to Relocate for Internships" },
-  ];
-
   return (
-    <section
-      id="about"
-      className="py-10 sm:py-14 border-b border-slate-200 dark:border-slate-800 transition-colors"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <section id="about" className="section-paper paper section-pad">
+      <div className="wrap">
+        <Reveal>
+          <SectionHeading
+            index="01"
+            label="About"
+            title="Behind the interface."
+            note="A backend-first developer with an eye for the front of the stack — and a habit of asking why something works, not just that it does."
+          />
+        </Reveal>
 
-        {/* Section Heading */}
-        <div className="mb-6 sm:mb-8">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-            About Me
-          </h2>
-          <div className="w-12 h-1 bg-indigo-600 dark:bg-emerald-500 rounded mt-2.5"></div>
+        <div className="about-lead">
+          <Reveal className="about-statement" as="p">
+            I care about the parts of a product that <em>never show up in a screenshot</em> — the service layer,
+            the query, the transaction that has to hold.
+          </Reveal>
         </div>
 
-        {/* Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-
-          {/* Paragraph Narrative */}
-          <div className="lg:col-span-7 space-y-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            {personalInfo.about.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
+        <div className="about-body">
+          <Reveal className="about-narrative" delay={0.05}>
+            {about.paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
             ))}
+            <p className="about-signature">Satyam</p>
+          </Reveal>
 
-            <div className="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row flex-wrap gap-4 text-sm font-medium">
-              <span className="text-slate-700 dark:text-slate-300">
-                <strong className="text-slate-900 dark:text-white font-semibold">Email: </strong>
-                <a href={`mailto:${LINKS.email}`} className="text-indigo-600 dark:text-emerald-400 hover:underline break-all">
-                  {LINKS.email}
-                </a>
-              </span>
-            </div>
-          </div>
+          <Reveal className="about-aside" delay={0.12}>
+            <figure className="portrait">
+              <img
+                src={profileImg}
+                alt="Portrait of Satyam Pandey"
+                loading="lazy"
+                decoding="async"
+                width="400"
+                height="517"
+              />
+              <figcaption className="portrait-caption mono">
+                <span>Nashik, MH</span>
+                <span>2026</span>
+              </figcaption>
+            </figure>
 
-          {/* Clean Facts Grid with Hover Interactions */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {quickFacts.map((fact, index) => (
-              <div
-                key={index}
-                className="group p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:-translate-y-1 hover:shadow-md hover:border-indigo-500/40 dark:hover:border-emerald-500/40 transition-all duration-200 cursor-default"
-              >
-                <p className="text-xs font-semibold text-slate-400 dark:text-slate-400 uppercase tracking-wider">
-                  {fact.label}
-                </p>
-                <p className="text-lg font-bold text-slate-900 dark:text-white mt-1 group-hover:text-indigo-600 dark:group-hover:text-emerald-400 transition-colors">
-                  {fact.value}
-                </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  {fact.sub}
-                </p>
+            <dl className="about-facts">
+              {about.facts.map((fact) => (
+                <div className="about-fact" key={fact.label}>
+                  <dt className="mono">{fact.label}</dt>
+                  <dd>
+                    {fact.value}
+                    <span>{fact.sub}</span>
+                  </dd>
+                </div>
+              ))}
+              <div className="about-fact">
+                <dt className="mono">Find me</dt>
+                <dd style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px' }}>
+                  <a className="text-link" href={LINKS.github} target="_blank" rel="noopener noreferrer">
+                    GitHub
+                    <ArrowUpRight size={12} aria-hidden="true" />
+                  </a>
+                  <a className="text-link" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                    <ArrowUpRight size={12} aria-hidden="true" />
+                  </a>
+                </dd>
               </div>
-            ))}
-          </div>
-
+            </dl>
+          </Reveal>
         </div>
-
       </div>
     </section>
   );

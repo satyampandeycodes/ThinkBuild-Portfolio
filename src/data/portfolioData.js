@@ -1,178 +1,303 @@
-// Portfolio data for Satyam Pandey
-// All information is organized into simple arrays and objects so you can easily modify it.
+import { LINKS } from '../constants/links';
 
 export const personalInfo = {
-  name: "Satyam Pandey",
-  role: "Aspiring Java Backend Developer",
-  shortIntro: "B.Tech Computer Science student focused on Java, Spring Boot, backend development and Data Structures & Algorithms.",
-  about: [
-    "I am a B.Tech Computer Science & Engineering student at Sandip University, Nashik, with a focused interest in Java Backend Development.",
-    "My technical journey centers around building reliable, high-performance backends. I work with Core Java, Spring Boot, Spring Security, Spring Data JPA, RESTful APIs, and MySQL, practicing industry-standard layered architecture (Controller-Service-Repository-DTO) and transactional database integrity.",
-    "I actively strengthen my problem-solving skills with over 210+ Data Structures & Algorithms problems solved on LeetCode. I am eager to apply my skills to real-world backend engineering and collaborative software development."
-  ],
-  educationSummary: "Sandip University, Nashik (2024 – 2028) | CGPA: 8.64 / 10",
-  highlights: ["Java", "Spring Boot", "REST APIs", "MySQL", "DSA"]
+  name: 'Satyam Pandey',
+  firstName: 'Satyam',
+  lastName: 'Pandey',
+  role: 'Java Backend Developer',
+  shortIntro:
+    'I build Spring Boot services and the data layers behind them — then connect them to interfaces that feel simple to use.',
+  email: LINKS.email,
+  phone: LINKS.phone,
+  location: LINKS.location,
+  coordinates: '20.0110° N · 73.7903° E',
 };
 
-export const skillCategories = [
+export const heroFacts = [
   {
-    title: "Languages",
-    skills: ["Java", "C++", "SQL", "Python"]
+    label: 'Currently',
+    value: 'ThinkBuild',
+    sub: 'Full Stack Developer Intern',
   },
   {
-    title: "Backend Frameworks",
-    skills: [
-      "Spring Boot",
-      "Spring Security",
-      "Spring Data JPA",
-      "Spring MVC",
-      "Hibernate",
-      "JDBC",
-      "Servlets"
-    ]
+    label: 'Degree',
+    value: 'B.Tech CSE',
+    sub: 'Sandip University · 2024–2028',
   },
   {
-    title: "Architecture & APIs",
-    skills: [
-      "RESTful APIs",
-      "Layered Architecture",
-      "Controller-Service-Repository",
-      "DTO Pattern",
-      "JSON"
-    ]
+    label: 'Academic',
+    value: '8.64 CGPA',
+    sub: 'Out of 10.0',
   },
   {
-    title: "Database & Data Management",
-    skills: [
-      "MySQL",
-      "Relational Database",
-      "ACID Transactions",
-      "Entity Relationships",
-      "JPQL"
-    ]
+    label: 'Practice',
+    value: '250+ DSA',
+    sub: 'Problems on LeetCode',
   },
-  {
-    title: "Developer Tools & Testing",
-    skills: [
-      "Git",
-      "GitHub",
-      "Maven",
-      "Postman",
-      "IntelliJ IDEA",
-      "VS Code",
-      "JUnit Basics"
-    ]
-  },
-  {
-    title: "Core Concepts",
-    skills: [
-      "Object-Oriented Programming (OOP)",
-      "Data Structures & Algorithms",
-      "Multithreading",
-      "Concurrency"
-    ]
-  }
 ];
 
-export const experienceData = [
-  {
-    company: "ThinkBuild",
-    location: "Nashik, Maharashtra",
-    role: "Web Developer Intern",
-    status: "Currently working",
-    description: "Currently gaining practical development experience as a Web Developer Intern at ThinkBuild, Nashik, building responsive web applications using React, Tailwind CSS, and modern web technologies."
-  }
+export const navItems = [
+  { label: 'Home', href: '#home', index: '00' },
+  { label: 'About', href: '#about', index: '01' },
+  { label: 'Experience', href: '#experience', index: '02' },
+  { label: 'Skills', href: '#skills', index: '03' },
+  { label: 'Projects', href: '#projects', index: '04' },
+  { label: 'Education', href: '#education', index: '05' },
+  { label: 'Achievements', href: '#achievements', index: '06' },
+  { label: 'Contact', href: '#contact', index: '07' },
 ];
 
-// STRICT RULE: Exactly 2 projects. No fake third project, no Face Punch Detection.
+export const about = {
+  paragraphs: [
+    'I am a B.Tech Computer Science and Engineering student at Sandip University, Nashik, with a clear direction: Java backend development. Most of my time goes into understanding how a request moves through a system — validation, business rules, persistence, transactions — and how to keep that path clean as an application grows.',
+    'I work with Core Java and advanced Java, Spring Boot, Spring MVC, Spring Security, Spring Data JPA and MySQL. I have built and studied layered applications using Controller, Service, Repository and DTO boundaries, with global exception handling and transactional booking flows.',
+    'Outside coursework, I solve data structures and algorithms problems in Java and C++ and build full-stack projects to test what I learn. I am currently a Full Stack Developer Intern at ThinkBuild, where I work on the company’s website and contribute to client projects. I am looking for a backend engineering role where I can keep learning from people who care about the craft.',
+  ],
+  facts: [
+    { label: 'Based in', value: 'Nashik, Maharashtra', sub: 'Open to relocate' },
+    { label: 'Focus', value: 'Java · Spring Boot · MySQL', sub: 'REST APIs and backend architecture' },
+    { label: 'Education', value: 'B.Tech CSE, 2024–2028', sub: 'Sandip University · CGPA 8.64 / 10' },
+    { label: 'Currently', value: 'Full Stack Developer Intern', sub: 'ThinkBuild · Sep 2026 — Present' },
+  ],
+};
+
+export const experienceData = {
+  role: 'Full Stack Developer Intern',
+  company: 'ThinkBuild',
+  companyUrl: LINKS.thinkbuild,
+  location: 'Nashik, Maharashtra',
+  period: 'Sep 2026 — Present',
+  status: 'Currently building',
+  summary:
+    'Working with the ThinkBuild team on the company’s own website plus client-facing projects — from page structure and component work to the small UI decisions that make a site feel finished.',
+  points: [
+    'Restructured the company’s official website under the guidance of the company heads, improving page organisation, layouts and UI consistency.',
+    'Implemented design feedback from the team to refine the website’s user interface.',
+    'Contributed to 4–5 projects, gaining practical experience in application development and project workflows.',
+    'Collaborated with team members while gaining hands-on exposure to React and component-based development.',
+  ],
+  stack: ['React', 'Component-based UI', 'Responsive layouts', 'UI refinement'],
+};
+
+export const skillGroups = [
+  {
+    index: '01',
+    title: 'Programming Languages',
+    items: ['Java (Core + Advanced, 17/21)', 'C++', 'SQL', 'Python'],
+  },
+  {
+    index: '02',
+    title: 'Backend Development',
+    items: [
+      'Spring Boot',
+      'Spring Core',
+      'Spring MVC',
+      'Spring Security',
+      'Spring Data JPA',
+      'Hibernate',
+      'JDBC',
+      'Servlets',
+      'REST APIs',
+      'DTOs & validation',
+      'Global exception handling',
+    ],
+  },
+  {
+    index: '03',
+    title: 'Frontend Development',
+    items: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite'],
+  },
+  {
+    index: '04',
+    title: 'Databases',
+    items: ['MySQL', 'Relational database design', 'Entity relationships', 'JPQL', 'ACID transactions'],
+  },
+  {
+    index: '05',
+    title: 'Developer Tools',
+    items: ['Git', 'GitHub', 'Maven', 'Postman', 'IntelliJ IDEA', 'VS Code', 'JUnit (basics)'],
+  },
+  {
+    index: '06',
+    title: 'DevOps & Deployment',
+    items: ['Docker', 'Kubernetes', 'Vercel'],
+  },
+];
+
+export const skillFoundations = [
+  'Object-oriented programming',
+  'Data structures & algorithms',
+  'Collections framework',
+  'Exception handling',
+  'Multithreading',
+  'Concurrency',
+];
+
 export const projectsData = [
   {
-    id: "thinkbuild-homepage",
-    name: "ThinkBuild Homepage",
-    category: "Web Development",
-    isDeployed: true,
-    description: "Responsive homepage project developed during my internship at ThinkBuild.",
-    technologies: ["React", "Vite", "Tailwind CSS"],
-    highlights: [
-      "Developed responsive layout optimized for mobile and desktop screens",
-      "Implemented clean, modular React component architecture",
-      "Live deployment accessible on Vercel"
+    id: 'movieverse',
+    number: '01',
+    name: 'MovieVerse',
+    subtitle: 'A movie ticket booking platform, from showtime to seat.',
+    year: '2026',
+    role: 'Backend · Frontend integration',
+    description:
+      'A BookMyShow-inspired booking experience — movie discovery, showtimes, seat selection and ticket confirmation — built on a Java and Spring Boot backend with a React frontend.',
+    points: [
+      'Developed the platform’s business logic with Core Java, OOP and Spring Boot.',
+      'Managed movies, shows, users and bookings in a SQL database.',
+      'Built the React interface and connected it to the backend APIs for an end-to-end flow.',
     ],
-    liveUrl: "https://think-build-home-page.vercel.app/",
-    githubUrl: "https://github.com/satyampandeycodes",
-    liveBtnText: "Live Demo",
-    codeBtnText: "GitHub Profile"
-  },
-  {
-    id: "bookmyshow-backend",
-    name: "BookMyShow Backend API",
-    category: "Java Backend Development",
-    isDeployed: false, // NOT deployed - no live demo
-    description: "Movie ticket booking backend developed using Spring Boot and layered architecture.",
-    technologies: ["Java", "Spring Boot", "Spring Data JPA", "MySQL", "Maven"],
-    highlights: [
-      "Engineered Controller → Service → Repository → DTO layered architecture",
-      "Enforced atomic booking workflows with @Transactional execution and ACID guarantees",
-      "Designed database relationships across 6+ entities with JPQL seat availability queries",
-      "Built centralized error handling via @RestControllerAdvice with custom ApiError responses",
-      "Verified 10+ REST endpoints end-to-end using Postman"
+    tech: ['Java', 'Spring Boot', 'React', 'SQL'],
+    links: [
+      { label: 'Live site', href: LINKS.movieverse, external: true },
+      { label: 'Source', href: LINKS.movieverseRepo, external: true },
     ],
-    githubUrl: "https://github.com/satyampandeycodes",
-    codeBtnText: "View Code"
-  }
+    media: {
+      type: 'images',
+      main: {
+        src: '/projects/movieverse-hero.webp',
+        alt: 'MovieVerse homepage showing the featured movie, showtimes and booking actions',
+      },
+      url: 'movieverse-satyam.vercel.app',
+    },
+  },
+  {
+    id: 'thinkbuild',
+    number: '02',
+    name: 'ThinkBuild',
+    subtitle: 'The company website, restructured during my internship.',
+    year: '2026 — Present',
+    role: 'Full Stack Developer Intern',
+    description:
+      'The official ThinkBuild website: a cleaner page system, stronger visual hierarchy and a more consistent interface across the company’s services and products.',
+    points: [
+      'Restructured the official website alongside the company heads.',
+      'Implemented team design feedback across page organisation, layout and UI consistency.',
+      'Contributed to 4–5 internship projects while working with React components.',
+    ],
+    tech: ['React', 'Responsive UI', 'Content structure', 'Design feedback'],
+    links: [{ label: 'Live site', href: LINKS.thinkbuild, external: true }],
+    media: {
+      type: 'images',
+      main: {
+        src: '/projects/thinkbuild-hero.webp',
+        alt: 'ThinkBuild website homepage with a dark hero section and service navigation',
+      },
+      url: 'thinkbuild.in',
+    },
+  },
+  {
+    id: 'movieverse-backend',
+    number: '03',
+    name: 'MovieVerse Backend',
+    subtitle: 'The Spring Boot service behind the booking flow.',
+    year: '2026',
+    role: 'Backend engineering',
+    description:
+      'A layered REST API for the booking platform — transactional reservations, relational modelling and centralised error handling, built with Java and Spring Boot.',
+    points: [
+      'Engineered a Controller → Service → Repository → DTO architecture.',
+      'Enforced atomic booking workflows with @Transactional execution and ACID guarantees.',
+      'Designed relationships across 6+ entities with JPQL seat-availability queries.',
+      'Standardised API errors with @RestControllerAdvice and verified 10+ endpoints in Postman.',
+    ],
+    tech: ['Java', 'Spring Boot', 'Spring Data JPA', 'MySQL', 'Docker'],
+    links: [{ label: 'Source', href: LINKS.backendRepo, external: true }],
+    media: {
+      type: 'layers',
+      title: 'Booking request — layer map',
+      layers: [
+        { name: 'Client', tech: 'React · fetch', detail: 'JSON request' },
+        { name: 'Controller', tech: '@RestController', detail: 'Maps and validates' },
+        { name: 'Service', tech: '@Service · @Transactional', detail: 'Business rules' },
+        { name: 'Repository', tech: 'JpaRepository · JPQL', detail: 'Seat queries' },
+        { name: 'Database', tech: 'MySQL · InnoDB', detail: 'ACID commit' },
+      ],
+      url: 'POST /api/bookings',
+    },
+  },
 ];
 
-export const educationData = [
+export const educationData = {
+  cgpa: '8.64',
+  cgpaOutOf: '/ 10',
+  degree: 'B.Tech in Computer Science and Engineering',
+  school: 'Sandip University, Nashik',
+  period: '2024 — 2028',
+  rows: [
+    {
+      degree: 'Bachelor of Technology — Computer Science & Engineering',
+      school: 'Sandip University, Nashik',
+      period: '2024 — 2028',
+      result: 'CGPA 8.64 / 10',
+    },
+    {
+      degree: 'Senior Secondary — Class XII',
+      school: 'Saraswati Vidya Mandir Senior Secondary School',
+      period: 'Completed',
+      result: '76.33%',
+    },
+    {
+      degree: 'Secondary — Class X',
+      school: 'Saraswati Vidya Mandir Senior Secondary School',
+      period: 'Completed',
+      result: '93.66%',
+    },
+  ],
+};
+
+export const achievementStats = [
   {
-    institution: "Sandip University, Nashik",
-    degree: "B.Tech – Computer Science & Engineering",
-    period: "2024 – 2028",
-    score: "CGPA: 8.64 / 10",
-    description: "Undergraduate study focusing on Core Computer Science subjects, Software Engineering, Object-Oriented Programming, and Data Structures."
+    value: '250',
+    suffix: '+',
+    label: 'DSA problems solved',
+    sub: 'In Java and C++ on LeetCode',
   },
   {
-    institution: "Saraswati Vidya Mandir Senior Secondary School",
-    degree: "Senior Secondary (Class XII)",
-    period: "Completed",
-    score: "76.33%",
-    description: "Science stream with strong emphasis on Mathematics and Computer fundamentals."
+    value: '450',
+    suffix: '+',
+    label: 'Submissions',
+    sub: 'Across data structures and algorithms',
   },
   {
-    institution: "Saraswati Vidya Mandir Senior Secondary School",
-    degree: "Secondary (Class X)",
-    period: "Completed",
-    score: "93.66%",
-    description: "Graduated with distinction and academic excellence."
-  }
+    value: '100',
+    suffix: '+',
+    label: 'Active coding days',
+    sub: 'Consistent problem-solving practice',
+  },
 ];
 
-export const achievementsData = [
+export const certifications = [
   {
-    title: "210+ DSA Problems Solved",
-    subtitle: "LeetCode Problem Solving",
-    description: "Completed 210+ Data Structures and Algorithms problems on LeetCode."
+    title: 'Business and Sustainable Development',
+    issuer: 'NPTEL · IIT Bombay',
+    href: LINKS.certSustainable,
   },
   {
-    title: "Academic Performance",
-    subtitle: "Sandip University",
-    description: "Maintained an 8.64 CGPA in B.Tech Computer Science & Engineering."
-  }
+    title: 'Corporate Social Responsibility',
+    issuer: 'NPTEL',
+    href: LINKS.certCSR,
+  },
 ];
 
-export const leadershipData = [
+export const leadership = [
   {
-    title: "NASA Space Apps Challenge",
-    role: "Participant",
-    description: "Participated in the international NASA Space Apps Challenge and collaborated with a team during the hackathon."
+    title: 'Pandit Deendayal Upadhyay Rojgar Mahakumbh',
+    role: 'Organizer',
+    description: 'Helped organise the employment fair as part of the event team.',
   },
   {
-    title: "Tech Charades",
-    role: "Volunteer",
-    description: "Volunteered at the Tech Charades event and supported event activities."
+    title: 'Tech Charades',
+    role: 'Volunteer',
+    description: 'Supported event activities and participants during the technical event.',
   },
-  {
-    title: "Pandit Deendayal Upadhyay Rojgar Mahakumbh",
-    role: "Organizer",
-    description: "Contributed as an organizer for Pandit Deendayal Upadhyay Rojgar Mahakumbh."
-  }
 ];
+
+export const highlight = {
+  title: 'NASA Space Apps Challenge',
+  role: 'Participant',
+  description:
+    'Took part in the international NASA Space Apps Challenge, working with a team on a collaborative problem-solving brief.',
+  href: 'https://www.spaceappschallenge.org/',
+};

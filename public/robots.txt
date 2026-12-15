@@ -4,4 +4,4 @@ Allow: /
 Disallow: /api/
 
 # XML Sitemap URL
-Sitemap: https://think-build-portfolio.vercel.app/sitemap.xml
+Sitemap: https://www.satyampandey06.me/sitemap.xml

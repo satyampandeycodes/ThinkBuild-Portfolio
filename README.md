@@ -1,154 +1,113 @@
-# Satyam Pandey - Personal Portfolio
+# Satyam Pandey — Portfolio
 
-A clean, modern, and professional portfolio website for **Satyam Pandey**, an **Aspiring Java Backend Developer** and Computer Science & Engineering undergraduate at Sandip University, Nashik.
+An editorial portfolio for **Satyam Pandey**, a Java backend developer and B.Tech Computer Science student at Sandip University, Nashik.
 
-Built with **React**, **Vite**, and **Tailwind CSS**. Designed specifically with simple, beginner-friendly functional components that are easy to explain, maintain, and expand.
-
----
-
-## 🚀 Quick Start (Running Locally)
-
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-2. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
-   Open your browser and navigate to `http://localhost:5173`.
-
-3. **Build for production:**
-   ```bash
-   npm run build
-   ```
-   The production-ready assets will be created in the `dist/` directory.
+Built with **React 19**, **Vite** and **Tailwind CSS**. The visual language is ink, warm paper and a single lime signal accent: oversized type, hairline rules, a 12-column grid and a request-lifecycle diagram that describes the backend path.
 
 ---
 
-## 🛠️ Tech Stack
+## Quick start
 
-- **Framework:** React 19 (Functional Components, Hooks)
-- **Tooling & Bundler:** Vite
-- **Styling:** Tailwind CSS (with class-based Dark / Light theme support)
-- **Language:** JavaScript (ES Modules, beginner-friendly JSX)
-- **Deployment Platform:** Vercel
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+npm run preview  # preview the production build
+```
 
 ---
 
-## 📁 Project Structure
+## Stack
+
+- React 19 (function components and hooks only)
+- Vite 8
+- Tailwind CSS 3 for utility layout, plus a small design-token layer in `src/index.css`
+- Lucide React for interface icons
+- Nodemailer behind a Vercel serverless function for the contact form
+
+---
+
+## Project structure
 
 ```text
-ThinkBuild-Portfolio/
+├── api/
+│   └── contact.js                # Serverless SMTP handler (POST /api/contact)
 ├── public/
-│   ├── favicon.svg          # Browser tab icon
-│   └── resume.pdf           # Uploaded resume (downloadable via /resume.pdf)
+│   ├── favicon-sp.svg            # Monogram favicon
+│   ├── og-image-2026.jpg         # 1200×630 social card
+│   ├── profile.jpg               # Schema.org / meta image
+│   ├── projects/                 # Authentic project screenshots (WebP)
+│   ├── resume.pdf                # Previous resume (kept as-is)
+│   └── Satyam_Pandey_Resume.pdf  # Current resume linked across the site
 ├── src/
-│   ├── assets/
-│   │   └── profile.jpg      # Professional profile photograph
+│   ├── assets/profile.jpg        # About portrait
 │   ├── components/
-│   │   ├── Navbar.jsx       # Sticky navbar with mobile drawer & theme toggle
-│   │   ├── Hero.jsx         # Introduction, photo, call-to-actions, tech pills
-│   │   ├── About.jsx        # Authentic student bio & key statistics
-│   │   ├── Skills.jsx       # 6 technical categories (no fake percentages)
-│   │   ├── Experience.jsx   # ThinkBuild internship details
-│   │   ├── Projects.jsx     # ThinkBuild Homepage & BookMyShow Backend API
-│   │   ├── Education.jsx    # Sandip University & Schooling timeline
-│   │   ├── Achievements.jsx # LeetCode 210+ problems & 8.64 CGPA
-│   │   ├── Leadership.jsx   # NASA Hackathon, Tech Charades, Rojgar Mahakumbh
-│   │   ├── Contact.jsx      # Direct email with 1-click copy & socials
-│   │   ├── Footer.jsx       # Copyright and profile links
-│   │   └── Icons.jsx        # Lightweight, self-contained SVG icon components
-│   ├── constants/
-│   │   └── links.js         # Centralized file for all social & resume links
-│   ├── data/
-│   │   └── portfolioData.js # Structured data for skills, projects, and education
-│   ├── App.jsx              # Root component with dark mode state & localStorage
-│   ├── index.css            # Tailwind directives and clean typography
-│   └── main.jsx             # React DOM entry point
-├── index.html               # SEO metadata, title, and Google Fonts (Inter)
-├── tailwind.config.js       # Tailwind configuration with class-based dark mode
-├── package.json
-└── vite.config.js
+│   │   ├── Header.jsx            # Fixed header, scroll state, mobile dialog
+│   │   ├── Hero.jsx              # Name, role, CTAs, facts, request trace
+│   │   ├── RequestTrace.jsx      # Request-lifecycle visual
+│   │   ├── About.jsx             # Statement, portrait, fact list
+│   │   ├── Experience.jsx        # ThinkBuild internship
+│   │   ├── Skills.jsx            # Six skill groups + foundations
+│   │   ├── Projects.jsx          # Alternating project layouts + layer map
+│   │   ├── Education.jsx         # CGPA and academic rows
+│   │   ├── Achievements.jsx      # Practice stats, certifications, leadership
+│   │   ├── Contact.jsx           # Email, copy action, validated form
+│   │   ├── Footer.jsx
+│   │   ├── SectionHeading.jsx    # Shared chapter heading
+│   │   └── Reveal.jsx            # IntersectionObserver scroll reveal
+│   ├── constants/links.js        # Every external URL and contact detail
+│   ├── data/portfolioData.js     # All section copy and data
+│   ├── App.jsx                   # Section composition
+│   └── index.css                 # Tokens, layout, components, responsive rules
+├── index.html                    # SEO, Open Graph, JSON-LD, fonts
+└── tailwind.config.js            # Colour and font tokens
 ```
 
 ---
 
-## 🔗 How to Update Links and Google Drive Resume
+## Editing content
 
-All external URLs and contact details are centralized in:
-📂 **[`src/constants/links.js`](file:///d:/ThinkBuild/ThinkBuild-Portfolio/src/constants/links.js)**
+- **Copy, skills, projects, education, achievements** → `src/data/portfolioData.js`
+- **Links, email, phone, resume path** → `src/constants/links.js`
+- **Colours, type scale, spacing** → `:root` tokens at the top of `src/index.css`
+- **Document metadata and social cards** → `index.html`
 
-To update your Google Drive resume link:
-1. Open `src/constants/links.js`.
-2. Update `resumeUrl` with your public shareable Google Drive link.
-
-```javascript
-export const LINKS = {
-  github: "https://github.com/satyampandeycodes",
-  linkedin: "https://www.linkedin.com/in/satyam-pandey-87b190337",
-  leetcode: "https://leetcode.com/u/Satyampandeysp06",
-  email: "satyampandey.sp18@gmail.com",
-  location: "Nashik, Maharashtra",
-  thinkBuildHomepage: "https://think-build-home-page.vercel.app/",
-  resumeUrl: "https://drive.google.com/file/d/10VuxLJ5XX1Dj91YwR4SvQnyZvNBesaGS/view?usp=drivesdk",
-  resumePdf: "/resume.pdf",
-};
-```
+Nothing in the components hardcodes personal text, so content edits stay in one place.
 
 ---
 
-## 🌐 Deploying to Vercel
+## Design notes
 
-1. Push this project repository to GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial portfolio commit"
-   git branch -M main
-   git remote add origin https://github.com/satyampandeycodes/portfolio.git
-   git push -u origin main
-   ```
-2. Log in to [Vercel](https://vercel.com/) and click **"Add New Project"**.
-3. Select your repository and click **Deploy**.
-   - Build Command: `npm run build` (detected automatically)
-   - Output Directory: `dist` (detected automatically)
-4. Your portfolio, resume download (`/resume.pdf`), and profile picture will work immediately!
+- **Palette:** ink `#0a0c0a`, paper `#efeadd`, signal `#c8f25a`, rust `#b9552f`.
+- **Type:** Archivo for everything structural, Instrument Serif Italic for the name and asides, JetBrains Mono for micro-labels.
+- **Rhythm:** sections alternate dark ink and warm paper; the contact section is a full-bleed signal block. Dividers are 1px rules rather than cards.
+- **Motion:** one hero rise, one scroll reveal and a slow request trace pulse. Everything is disabled under `prefers-reduced-motion: reduce`.
+- **Accessibility:** skip link, semantic landmarks and heading order, visible focus rings, labelled form fields, a focus-trapped mobile dialog, decorative diagrams hidden from assistive technology.
+- **Responsive:** 12-column desktop, a condensed tablet layout with the trace as a horizontal strip, and a single-column mobile layout. No horizontal scrolling at 360–1920px.
 
 ---
 
-## 📬 SMTP Contact Form Setup
+## Contact form
 
-The contact form sends emails securely to your inbox via a Vercel-compatible serverless API endpoint (`/api/contact`) using **Nodemailer**. No credentials or secrets are exposed in the React frontend.
+The form posts JSON (`name`, `email`, `subject`, `message`) to `/api/contact`. Locally, `vite.config.js` mounts the same handler so development matches production.
 
-### Required Environment Variables
+Set these in `.env` (see `.env.example`) or in Vercel → Settings → Environment Variables:
 
-Add these variables in your **Vercel Project Settings** (`Settings` -> `Environment Variables`) or in your local `.env` file (see `.env.example`):
+| Variable | Description |
+| :--- | :--- |
+| `SMTP_HOST` | e.g. `smtp.gmail.com` |
+| `SMTP_PORT` | `587` (or `465` for TLS) |
+| `SMTP_USER` | authenticated mailbox |
+| `SMTP_PASSWORD` | app password |
+| `CONTACT_TO` | recipient inbox |
 
-| Variable | Description | Example / Recommended Value |
-| :--- | :--- | :--- |
-| `SMTP_HOST` | SMTP server host | `smtp.gmail.com` |
-| `SMTP_PORT` | SMTP port | `587` |
-| `SMTP_USER` | Authenticated email address | `satyampandey.sp18@gmail.com` |
-| `SMTP_PASSWORD` | SMTP password / Gmail App Password | *(Your 16-character Google App Password)* |
-| `CONTACT_TO` | Recipient email address | `satyampandey.sp18@gmail.com` |
-
-#### How to Generate a Gmail App Password:
-1. Go to your [Google Account Security Settings](https://myaccount.google.com/security).
-2. Ensure **2-Step Verification** is turned on.
-3. Visit [Google App Passwords](https://myaccount.google.com/apppasswords).
-4. Create an App Password (name it e.g. "Portfolio Contact Form").
-5. Copy the 16-character password into `SMTP_PASSWORD`.
+Without them the endpoint returns a configuration error and the form shows it inline.
 
 ---
 
+## Deploying
 
-## 🎯 Key Design Highlights
-
-- **Serious & Authentic:** Looks like a genuine computer science engineering student portfolio without AI gimmicks (no neon glow, no particle clouds, no fake statistics).
-- **Dark & Light Mode:** Toggle smoothly with state preserved across refreshes in `localStorage`.
-- **Responsive:** Tested across desktop (1440px), tablet (768px), and mobile (375px) with zero horizontal scrolling.
-- **Accurate Project Representation:**
-  - **ThinkBuild Homepage:** Highlighted with **Live Demo** button.
-  - **BookMyShow Backend API:** Explicitly labeled as a **Backend API Service** with **View Code** (no fake live demo).
+1. Push the repository to GitHub.
+2. Import it in Vercel; the Vite preset builds `dist/`.
+3. Add the SMTP variables above.
+4. Point the domain and update the canonical/OG URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml` if the domain changes.

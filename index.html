@@ -1,102 +1,84 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Primary SEO Meta Tags -->
-  <title>Satyam Pandey | Java Developer Portfolio</title>
-  <meta name="title" content="Satyam Pandey | Java Developer Portfolio" />
+  <!-- Primary SEO -->
+  <title>Satyam Pandey — Java Backend Developer</title>
   <meta name="description"
-    content="Explore Satyam Pandey's portfolio featuring Java development, Spring Boot backend projects, Data Structures and Algorithms, technical skills, and experience." />
+    content="Satyam Pandey is a Java backend developer and B.Tech CSE student at Sandip University, Nashik, building Spring Boot APIs, REST services and MySQL-backed applications." />
   <meta name="author" content="Satyam Pandey" />
   <meta name="keywords"
-    content="Satyam Pandey, Java Developer, Java Backend Developer, Spring Boot, Spring Security, Spring Data JPA, RESTful APIs, MySQL, Data Structures and Algorithms, LeetCode, Software Engineer, Sandip University, Nashik, Portfolio" />
+    content="Satyam Pandey, Java Developer, Java Backend Developer, Spring Boot, Spring Security, Spring Data JPA, REST APIs, MySQL, Data Structures and Algorithms, LeetCode, Software Engineer, Sandip University, Nashik, Portfolio" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow" />
   <meta name="google-site-verification" content="x_zmYhFBB05K-nlWwDiv91wXzk9wyflX3HB0LlEp3Is" />
 
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://think-build-portfolio.vercel.app/" />
+  <link rel="canonical" href="https://www.satyampandey06.me/" />
+  <meta name="theme-color" content="#0a0c0a" />
+  <meta name="color-scheme" content="dark" />
 
-  <!-- Browser & Theme Colors -->
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="/favicon-sp.svg" />
+  <link rel="apple-touch-icon" href="/favicon-sp.svg" />
 
-  <!-- Favicon & Touch Icons -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/favicon.svg" />
-
-  <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://think-build-portfolio.vercel.app/" />
-  <meta property="og:title" content="Satyam Pandey | Java Developer Portfolio" />
+  <meta property="og:url" content="https://www.satyampandey06.me/" />
+  <meta property="og:title" content="Satyam Pandey — Java Backend Developer" />
   <meta property="og:description"
-    content="Explore Satyam Pandey's portfolio featuring Java development, Spring Boot backend projects, Data Structures and Algorithms, technical skills, and experience." />
-  <meta property="og:image" content="https://think-build-portfolio.vercel.app/og-image.jpg" />
+    content="Java backend developer in the making. Spring Boot, REST APIs, MySQL and a steady practice in data structures and algorithms." />
+  <meta property="og:image" content="https://www.satyampandey06.me/og-image-2026.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Satyam Pandey - Java Developer Portfolio" />
-  <meta property="og:site_name" content="Satyam Pandey Portfolio" />
+  <meta property="og:image:alt" content="Satyam Pandey — Java Backend Developer" />
+  <meta property="og:site_name" content="Satyam Pandey" />
   <meta property="og:locale" content="en_US" />
 
-  <!-- Twitter / X Cards -->
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://think-build-portfolio.vercel.app/" />
-  <meta name="twitter:title" content="Satyam Pandey | Java Developer Portfolio" />
+  <meta name="twitter:url" content="https://www.satyampandey06.me/" />
+  <meta name="twitter:title" content="Satyam Pandey — Java Backend Developer" />
   <meta name="twitter:description"
-    content="Explore Satyam Pandey's portfolio featuring Java development, Spring Boot backend projects, Data Structures and Algorithms, technical skills, and experience." />
-  <meta name="twitter:image" content="https://think-build-portfolio.vercel.app/og-image.jpg" />
-  <meta name="twitter:image:alt" content="Satyam Pandey - Java Developer Portfolio" />
+    content="Java backend developer in the making. Spring Boot, REST APIs, MySQL and a steady practice in data structures and algorithms." />
+  <meta name="twitter:image" content="https://www.satyampandey06.me/og-image-2026.jpg" />
+  <meta name="twitter:image:alt" content="Satyam Pandey — Java Backend Developer" />
 
-  <!-- Google Fonts: Inter with swap display for Core Web Vitals optimization -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..800;1,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
 
-  <!-- Instant Theme Detection Script -->
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (saved === 'dark' || (!saved && prefersDark)) {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      } catch (e) { }
-    })();
-  </script>
-
-  <!-- Structured Data: Schema.org (WebSite and Person) -->
+  <!-- Structured data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://think-build-portfolio.vercel.app/#website",
-        "url": "https://think-build-portfolio.vercel.app/",
-        "name": "Satyam Pandey | Java Developer Portfolio",
-        "description": "Explore Satyam Pandey's portfolio featuring Java development, Spring Boot backend projects, Data Structures and Algorithms, technical skills, and experience.",
+        "@id": "https://www.satyampandey06.me/#website",
+        "url": "https://www.satyampandey06.me/",
+        "name": "Satyam Pandey — Java Backend Developer",
+        "description": "Portfolio of Satyam Pandey, a Java backend developer and B.Tech Computer Science student at Sandip University, Nashik.",
         "inLanguage": "en-US",
-        "publisher": {
-          "@id": "https://think-build-portfolio.vercel.app/#person"
-        }
+        "publisher": { "@id": "https://www.satyampandey06.me/#person" }
       },
       {
         "@type": "Person",
-        "@id": "https://think-build-portfolio.vercel.app/#person",
+        "@id": "https://www.satyampandey06.me/#person",
         "name": "Satyam Pandey",
         "givenName": "Satyam",
         "familyName": "Pandey",
         "jobTitle": "Java Backend Developer",
-        "description": "B.Tech Computer Science student at Sandip University focused on Java, Spring Boot, backend architecture, and Data Structures & Algorithms.",
-        "url": "https://think-build-portfolio.vercel.app/",
-        "image": "https://think-build-portfolio.vercel.app/profile.jpg",
+        "description": "B.Tech Computer Science student at Sandip University, Nashik, focused on Java, Spring Boot, REST APIs, MySQL and data structures and algorithms.",
+        "url": "https://www.satyampandey06.me/",
+        "image": "https://www.satyampandey06.me/profile.jpg",
         "email": "mailto:satyampandey.sp18@gmail.com",
+        "telephone": "+91-9569671854",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Nashik",
@@ -110,19 +92,19 @@
         "sameAs": [
           "https://github.com/satyampandeycodes",
           "https://www.linkedin.com/in/satyam-pandey-87b190337",
-          "https://leetcode.com/u/Satyampandeysp06"
+          "https://leetcode.com/u/Satyampandeysp06/"
         ],
         "knowsAbout": [
           "Java",
           "Spring Boot",
-          "Spring Security",
           "Spring Data JPA",
-          "RESTful APIs",
+          "Spring Security",
+          "REST APIs",
           "MySQL",
           "Data Structures and Algorithms",
-          "Relational Databases",
-          "Object-Oriented Programming (OOP)",
-          "Backend Architecture"
+          "Object-Oriented Programming",
+          "Docker",
+          "Kubernetes"
         ]
       }
     ]
@@ -130,16 +112,18 @@
   </script>
 </head>
 
-<body
-  class="bg-slate-50 text-slate-800 dark:bg-[#0b0f17] dark:text-slate-100 antialiased selection:bg-indigo-600 dark:selection:bg-emerald-600 selection:text-white transition-colors duration-200">
+<body>
+  <div id="root"></div>
   <noscript>
-    <div style="padding: 2rem; font-family: sans-serif; text-align: center; max-width: 600px; margin: 0 auto;">
-      <h2>Satyam Pandey | Java Developer Portfolio</h2>
-      <p>B.Tech Computer Science student at Sandip University, Nashik, focused on Core Java, Spring Boot, REST APIs, MySQL, and Data Structures & Algorithms.</p>
-      <p>For full interactive experience, please enable JavaScript in your browser.</p>
+    <div style="padding:2rem;max-width:640px;margin:0 auto;font-family:system-ui,sans-serif;color:#efeadd;background:#0a0c0a">
+      <h1>Satyam Pandey — Java Backend Developer</h1>
+      <p>B.Tech Computer Science student at Sandip University, Nashik, focused on Core Java, Spring Boot, REST APIs,
+        MySQL, and Data Structures &amp; Algorithms.</p>
+      <p>Enable JavaScript for the full portfolio, or write to
+        <a style="color:#c8f25a" href="mailto:satyampandey.sp18@gmail.com">satyampandey.sp18@gmail.com</a>.
+      </p>
     </div>
   </noscript>
-  <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

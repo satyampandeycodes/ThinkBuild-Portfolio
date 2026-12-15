@@ -1,48 +1,67 @@
-import { Github, Linkedin, LeetCode } from './Icons';
-import { LINKS } from '../constants/links';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { LINKS, SOCIALS } from '../constants/links';
+import { navItems } from '../data/portfolioData';
+
+const YEAR = new Date().getFullYear();
 
 export default function Footer() {
   return (
-    <footer className="py-8 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-top">
+          <div>
+            <p className="footer-name">Satyam Pandey</p>
+            <p className="footer-role">Java Backend Developer · Nashik, India</p>
+          </div>
 
-        <p className="text-sm text-slate-500 dark:text-slate-400 text-center sm:text-left">
-          © 2026 Satyam Pandey. Built with React and Tailwind CSS.
-        </p>
+          <div>
+            <p className="footer-label mono">Sections</p>
+            <nav className="footer-links" aria-label="Footer">
+              {navItems.slice(0, 4).map((item) => (
+                <a key={item.href} href={item.href}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
 
-        <div className="flex items-center gap-5 text-slate-500 dark:text-slate-400">
-          <a
-            href={LINKS.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors"
-            aria-label="GitHub profile"
-            title="GitHub"
-          >
-            <Github size={18} />
-          </a>
-          <a
-            href={LINKS.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors"
-            aria-label="LinkedIn profile"
-            title="LinkedIn"
-          >
-            <Linkedin size={18} />
-          </a>
-          <a
-            href={LINKS.leetcode}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors"
-            aria-label="LeetCode profile"
-            title="LeetCode"
-          >
-            <LeetCode size={18} />
-          </a>
+          <div>
+            <p className="footer-label mono">More</p>
+            <nav className="footer-links" aria-label="More sections">
+              {navItems.slice(4).map((item) => (
+                <a key={item.href} href={item.href}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div>
+            <p className="footer-label mono">Elsewhere</p>
+            <div className="footer-links">
+              {SOCIALS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith('http') ? '_blank' : undefined}
+                  rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  {social.label}
+                  <ArrowUpRight size={11} aria-hidden="true" style={{ display: 'inline', marginLeft: 4 }} />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
+        <div className="footer-bottom">
+          <p>© {YEAR} Satyam Pandey. Built with React, Vite and Tailwind CSS.</p>
+          <p className="mono">{LINKS.locationNote}</p>
+          <a className="to-top" href="#home">
+            Back to top
+            <ArrowUp size={12} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </footer>
   );
