@@ -1,21 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowDown, MapPin } from 'lucide-react';
 import { journeyChapters } from '../data/portfolioData';
+import { supportsWebGL } from '../lib/globeAssets';
 
 const GlobeScene = lazy(() => import('./GlobeScene'));
 const DESKTOP_QUERY = '(min-width: 1024px)';
-
-function supportsWebGL() {
-  try {
-    const canvas = document.createElement('canvas');
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext('webgl2') || canvas.getContext('webgl'))
-    );
-  } catch {
-    return false;
-  }
-}
+const MOBILE_QUERY = '(max-width: 767px)';
 
 export default function Journey() {
   const sectionRef = useRef(null);
@@ -23,6 +13,9 @@ export default function Journey() {
   const [active, setActive] = useState(0);
   const [desktop, setDesktop] = useState(
     () => window.matchMedia(DESKTOP_QUERY).matches
+  );
+  const [mobile, setMobile] = useState(
+    () => window.matchMedia(MOBILE_QUERY).matches
   );
   const [reduced, setReduced] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -32,13 +25,17 @@ export default function Journey() {
 
   useEffect(() => {
     const media = window.matchMedia(DESKTOP_QUERY);
+    const phone = window.matchMedia(MOBILE_QUERY);
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onMedia = () => setDesktop(media.matches);
+    const onPhone = () => setMobile(phone.matches);
     const onMotion = () => setReduced(motion.matches);
     media.addEventListener('change', onMedia);
+    phone.addEventListener('change', onPhone);
     motion.addEventListener('change', onMotion);
     return () => {
       media.removeEventListener('change', onMedia);
+      phone.removeEventListener('change', onPhone);
       motion.removeEventListener('change', onMotion);
     };
   }, []);
@@ -55,15 +52,15 @@ export default function Journey() {
           observer.disconnect();
         }
       },
-      { rootMargin: '500px 0px' }
+      { rootMargin: mobile ? '900px 0px' : '500px 0px' }
     );
     observer.observe(section);
     return () => observer.disconnect();
-  }, [webgl]);
+  }, [webgl, mobile]);
 
-  // Desktop: map native page scroll to chapters. No scroll hijacking.
+  // Map native page scroll to chapters on desktop and phones. No hijacking.
   useEffect(() => {
-    if (!desktop) return undefined;
+    if (!desktop && !mobile) return undefined;
 
     let frame = 0;
     const update = () => {
@@ -96,11 +93,11 @@ export default function Journey() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [desktop]);
+  }, [desktop, mobile]);
 
   const select = (index) => {
     setActive(index);
-    if (!desktop) return;
+    if (!desktop && !mobile) return;
 
     const section = sectionRef.current;
     if (!section) return;
@@ -159,6 +156,11 @@ export default function Journey() {
                       <>
                         <span className="globe-hint-key">Drag</span> to rotate ·{' '}
                         <span className="globe-hint-key">Select</span> a chapter
+                      </>
+                    ) : mobile ? (
+                      <>
+                        <span className="globe-hint-key">Drag</span> to rotate ·{' '}
+                        <span className="globe-hint-key">Scroll</span> for next chapter
                       </>
                     ) : (
                       <>

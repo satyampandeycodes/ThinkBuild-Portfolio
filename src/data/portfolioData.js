@@ -8,7 +8,6 @@ export const personalInfo = {
   shortIntro:
     'I build Spring Boot services and the data layers behind them — then connect them to interfaces that feel simple to use.',
   email: LINKS.email,
-  phone: LINKS.phone,
   location: LINKS.location,
   coordinates: '20.0110° N · 73.7903° E',
 };

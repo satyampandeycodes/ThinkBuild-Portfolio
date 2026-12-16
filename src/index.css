@@ -2216,6 +2216,7 @@ button {
   height: 100%;
   cursor: grab;
   touch-action: pan-y;
+  transition: opacity 0.45s var(--ease);
 }
 
 .globe-canvas-wrap[data-dragging='true'] .globe-canvas {
@@ -3356,13 +3357,536 @@ button {
   .mobile-menu { padding-top: 88px; }
 }
 
+/* ------------------------------------------------------------------
+   Phones — hero fit, scroll-driven journey, compact experience/contact
+------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  /* Hero: fill the small viewport, with the facts strip as the last content. */
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 86px;
+    padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero-inner {
+    justify-content: space-between;
+  }
+
+  /* Phones render the hero as one column, so the grid/copy wrappers can
+     flatten. That turns the meta, name, rule, intro and facts into separate
+     flex rows and lets the leftover height spread across all of them. */
+  .hero-grid,
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-meta {
+    margin-bottom: 0;
+    padding-bottom: clamp(6px, 1.2vh, 12px);
+    gap: 6px 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.75rem, 14vw, 4.4rem);
+    line-height: 0.9;
+  }
+
+  .hero-rule { margin-top: 0; }
+  .hero-lede {
+    padding-top: clamp(8px, 1.4vh, 16px);
+    gap: clamp(20px, 3.2vh, 30px);
+  }
+  .hero-summary { font-size: 14px; line-height: 1.6; }
+  .hero-role { margin-bottom: clamp(10px, 1.6vh, 16px); }
+  .hero-actions { gap: clamp(18px, 2.8vh, 26px); }
+  .hero-ctas { gap: 8px; }
+  .hero-socials { gap: 6px 16px; font-size: 12px; }
+
+  .hero-facts {
+    margin-top: clamp(4px, 0.8vh, 10px);
+    padding-top: clamp(14px, 2.4vh, 22px);
+    gap: clamp(16px, 2.8vh, 24px) 18px;
+  }
+
+  .hero-fact-label { margin-bottom: clamp(6px, 1.2vh, 10px); }
+  .hero-fact-value { font-size: 1rem; }
+  .hero-fact-value span { margin-top: clamp(3px, 1vh, 8px); font-size: 10.5px; }
+
+  /* Journey: sticky globe above a single chapter card, driven by scroll */
+  .journey { height: calc(100svh + var(--chapters, 4) * 60svh); }
+
+  .journey-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .journey-wrap {
+    height: 100%;
+    padding-top: 72px;
+    padding-bottom: 10px;
+    gap: 6px;
+  }
+
+  .journey-head {
+    align-items: flex-end;
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+
+  .journey-title {
+    margin-top: 2px;
+    font-size: clamp(1.45rem, 6.2vw, 1.9rem);
+    line-height: 1;
+  }
+
+  .journey-head .section-label { font-size: 8.5px; }
+
+  .journey-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(120px, 1fr) auto auto;
+    grid-template-areas: 'visual' 'card' 'rail';
+    gap: 8px;
+    min-height: 0;
+  }
+
+  .globe-shell { height: 100%; min-height: 0; }
+  .globe-canvas { cursor: default; touch-action: pan-y; }
+  .globe-hint { font-size: 8px; letter-spacing: 0.06em; }
+
+  .atlas-card {
+    align-self: stretch;
+    max-height: none;
+    overflow: visible;
+    padding: 12px 14px 13px;
+  }
+
+  .atlas-card-top { padding-bottom: 8px; font-size: 8.5px; }
+  .atlas-period { margin-top: 8px; font-size: 9px; }
+  .atlas-title { margin-top: 3px; font-size: clamp(1.55rem, 7.2vw, 2rem); }
+  .atlas-sub { margin-top: 3px; font-size: 0.98rem; line-height: 1.2; }
+  .atlas-place { margin-top: 7px; font-size: 10.5px; }
+  .atlas-desc {
+    margin-top: 7px;
+    max-width: none;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .atlas-highlights,
+  .atlas-coords { display: none; }
+
+  .journey-rail { gap: 0; }
+  .journey-rail ol { display: none; }
+  .journey-progress { height: 2px; }
+
+  /* Experience: let the internship text use the full phone width */
+  .experience-grid { gap: 24px; }
+  .exp-company { font-size: clamp(2.1rem, 11vw, 3.2rem); }
+  .exp-summary { margin-bottom: 20px; font-size: 14px; line-height: 1.62; }
+
+  .exp-points {
+    gap: 0;
+    padding-left: 0;
+    max-width: none;
+  }
+
+  .exp-point {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 10px;
+    font-size: 13.5px;
+    line-height: 1.58;
+  }
+
+  .exp-point .num {
+    position: static;
+    left: auto;
+    top: auto;
+    padding: 2px 0 0;
+    background: none;
+    font-size: 8.5px;
+  }
+
+  .exp-foot { margin-top: 20px; padding-top: 16px; }
+
+  /* Contact: tighter closing section, larger tap targets */
+  .contact { padding-block: 56px 36px; }
+  .contact .section-title { font-size: clamp(2.4rem, 13vw, 3.6rem); }
+  .contact-email-row { padding-block: 16px; gap: 10px; }
+  .contact-email {
+    display: inline-block;
+    padding-block: 6px;
+    margin-block: -6px;
+    font-size: clamp(1.15rem, 5.6vw, 1.9rem);
+  }
+  .copy-btn { min-height: 40px; }
+  .contact-grid { padding-top: 16px; gap: 18px; }
+  .contact-aside { gap: 12px; }
+  .contact-aside > p:not(.contact-availability) { display: none; }
+  .contact-availability { font-size: 13px; }
+  .contact-detail { padding-block: 0; min-height: 44px; font-size: 12.5px; }
+  .contact-detail a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .contact-form { gap: 12px; }
+  .field { gap: 4px; }
+  .field input,
+  .field textarea { padding: 6px 0 8px; }
+  .field textarea { min-height: 76px; }
+  .form-foot { padding-top: 0; gap: 10px; }
+  .contact-closing { margin-top: 26px; padding-top: 16px; }
+  .contact-closing-line { font-size: clamp(1.7rem, 8.6vw, 2.6rem); }
+}
+
+/* Short phones: claw back just enough room for the globe and card */
+@media (max-width: 767px) and (max-height: 700px) {
+  .journey-wrap { padding-top: 64px; padding-bottom: 8px; }
+  .journey-head { padding-bottom: 6px; }
+  .journey-title { font-size: 1.3rem; }
+  .atlas-sub { display: none; }
+  .atlas-desc { font-size: 12px; line-height: 1.5; }
+}
+
+/* Short phones: compress the introduction so every hero fact stays on screen */
+@media (max-width: 767px) and (max-height: 740px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 76px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero-meta {
+    margin-bottom: 0;
+    padding-bottom: clamp(6px, 1.4vh, 10px);
+    gap: 4px 12px;
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-title { font-size: min(15vw, 9.4vh); line-height: 0.86; }
+  .hero-rule { margin-top: clamp(2px, 0.8vh, 6px); }
+  .hero-lede {
+    padding-top: clamp(6px, 1.4vh, 10px);
+    gap: clamp(10px, 1.8vh, 14px) 18px;
+  }
+  .hero-role { font-size: 0.98rem; margin-bottom: 5px; }
+  .hero-summary { font-size: 13px; line-height: 1.5; }
+  .hero-actions { gap: clamp(10px, 1.8vh, 14px); }
+
+  .hero-ctas {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .hero-ctas .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    gap: 7px;
+    white-space: nowrap;
+  }
+
+  .hero-socials { font-size: 11px; gap: 4px 12px; }
+
+  .hero-facts {
+    margin-top: clamp(4px, 1vh, 8px);
+    padding-top: clamp(8px, 1.6vh, 12px);
+    gap: clamp(10px, 2.2vh, 16px) 14px;
+  }
+
+  .hero-fact-label { margin-bottom: clamp(4px, 0.8vh, 6px); font-size: 8px; }
+  .hero-fact-value { font-size: 0.98rem; }
+  .hero-fact-value span { margin-top: 2px; font-size: 10px; }
+}
+
+/* Taller phones have room for a proper spec sheet: four labelled rows carry
+   the bottom of the hero and keep the remaining space evenly spread. */
+@media (max-width: 767px) and (min-height: 700px) {
+  .hero-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: clamp(4px, 0.8vh, 10px);
+    padding-top: 0;
+  }
+
+  .hero-facts > div {
+    display: grid;
+    grid-template-columns: clamp(76px, 22vw, 96px) minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: baseline;
+    padding-block: clamp(9px, 1.6vh, 15px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hero-facts > div:last-child {
+    border-bottom: 0;
+  }
+
+  .hero-fact-label {
+    margin-bottom: 0;
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .hero-fact-value {
+    font-size: 1.05rem;
+    line-height: 1.15;
+  }
+
+  .hero-fact-value span {
+    margin-top: 3px;
+    font-size: 10.5px;
+  }
+}
+
+/* Tablet and small-laptop widths stack the hero, and the decorative request
+   trace makes it taller than the first screen. Drop it and tighten the
+   spacing so the ThinkBuild, degree, CGPA and DSA facts stay visible. */
+@media (min-width: 768px) and (max-width: 1023px) and (max-height: 880px) {
+  .hero { min-height: 100svh; padding-top: 92px; padding-bottom: 22px; }
+  .hero-trace { display: none; }
+  .hero-meta { margin-bottom: auto; padding-bottom: 14px; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) and (max-height: 780px) {
+  .hero { min-height: 100svh; padding-top: 80px; padding-bottom: 16px; }
+  .hero-meta { margin-bottom: auto; padding-bottom: 10px; font-size: 9.5px; }
+  .hero-title { font-size: clamp(2.8rem, min(9.6vw, 11.5vh), 5.6rem); }
+  .hero-rule { margin-top: 10px; }
+  .hero-lede { padding-top: 10px; gap: 12px 26px; }
+  .hero-role { font-size: 1.02rem; margin-bottom: 6px; }
+  .hero-summary { font-size: 13.5px; line-height: 1.55; }
+  .hero-actions { gap: 10px; }
+  .hero-facts { margin-top: 12px; padding-top: 10px; gap: 8px 18px; }
+  .hero-fact-label { margin-bottom: 4px; }
+  .hero-fact-value { font-size: 1.08rem; }
+  .hero-fact-value span { margin-top: 2px; font-size: 11px; }
+}
+
+/* Short desktop / laptop windows (browser chrome, zoomed UI): buy back the
+   vertical space the hero needs so the facts row stays above the fold. */
+@media (min-width: 1024px) and (max-height: 640px) {
+  .hero { padding-top: 74px; padding-bottom: 14px; }
+  .hero-meta { padding-bottom: 12px; }
+  .hero-title { font-size: clamp(3rem, min(10.4vw, 12vh), 10.6rem); }
+  .hero-rule { margin-top: 10px; }
+  .hero-lede { padding-top: 10px; gap: 14px 32px; }
+  .hero-summary { font-size: 14px; line-height: 1.55; }
+  .hero-actions { gap: 12px; }
+  .hero-facts { margin-top: 12px; padding-top: 10px; }
+  .hero-fact-label { margin-bottom: 4px; }
+  .hero-fact-value span { margin-top: 2px; }
+}
+
+/* Landscape phones: keep the whole introduction on one screen. */
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .hero-trace { display: none; }
+  .hero { padding-top: 58px; padding-bottom: 12px; }
+  .hero-meta { margin-bottom: 6px; padding-bottom: 6px; font-size: 8.5px; }
+  .hero-title { font-size: min(9vw, 11.5vh); }
+  .hero-rule { margin-top: 7px; }
+  .hero-lede {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+    padding-top: 7px;
+    gap: 8px 20px;
+  }
+  .hero-role { font-size: 0.95rem; margin-bottom: 4px; }
+  .hero-summary { font-size: 12.5px; line-height: 1.45; }
+  .hero-actions { gap: 7px; }
+  .hero-socials { font-size: 10.5px; gap: 3px 10px; }
+  .hero-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 8px;
+    padding-top: 8px;
+    gap: 6px 14px;
+  }
+  .hero-fact-label { margin-bottom: 3px; font-size: 7.5px; }
+  .hero-fact-value { font-size: 0.92rem; }
+  .hero-fact-value span { margin-top: 2px; font-size: 9px; }
+}
+
+/* ------------------------------------------------------------------
+   Desktop hero — globe anchor and tighter hierarchy.
+   Scoped to >= 1024px so the tablet and phone hero stay as they are.
+------------------------------------------------------------------- */
+.hero-visual { display: none; }
+
+@media (min-width: 1024px) {
+  /* The grid gets the free height so the copy column can spread its own
+     blocks evenly; the globe stays anchored to the grid's bottom edge. */
+  .hero-grid {
+    position: relative;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+  }
+  .hero-copy {
+    grid-column: 1 / span 7;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+  }
+  .hero-lede { display: contents; }
+  .hero-trace { display: none; }
+
+  /* The eyebrow stays close to the name; the freed height is shared evenly
+     between the rule, intro, actions and facts instead of pooling above the
+     title. */
+  .hero-meta { margin-bottom: clamp(12px, 2.6vh, 28px); }
+  .hero-rule { margin-top: clamp(20px, 5vh, 45px); }
+  .hero-role-wrap { margin-top: clamp(12px, 2.6vh, 24px); }
+  .hero-actions { margin-top: clamp(12px, 2.6vh, 24px); }
+  .hero-facts { margin-top: clamp(18px, 7vh, 64px); }
+
+  /* The visual is taken out of flow so it can use the empty upper-right
+     space without changing the hero's height or moving the facts strip. */
+  .hero-visual {
+    display: block;
+    position: absolute;
+    left: calc(58.3333% + 12px);
+    right: 0;
+    bottom: 0;
+    height: clamp(320px, 54vh, 500px);
+    z-index: 1;
+    pointer-events: none;
+    container-type: size;
+  }
+
+  /* Sits in the empty right column from the first paint, so the hero never
+     shows a blank block while the globe module or atlas is still loading. */
+  .hero-globe-placeholder {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(90cqw, 90cqh);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 58%, rgba(200, 242, 90, 0.16) 78%, rgba(200, 242, 90, 0.04) 90%, transparent 100%),
+      radial-gradient(circle at 40% 34%, #2c3b24 0%, #1a2517 46%, #0d130c 76%, #080c08 100%);
+    box-shadow:
+      0 0 24px rgba(200, 242, 90, 0.12),
+      0 0 70px rgba(200, 242, 90, 0.06);
+    opacity: 1;
+    transition: opacity 0.5s var(--ease);
+    pointer-events: none;
+  }
+
+  .hero-visual:has(.globe-canvas-wrap[data-loaded='true']) .hero-globe-placeholder {
+    opacity: 0;
+  }
+
+  .hero-role {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+  }
+
+  .hero-role::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 4px;
+    height: 4px;
+    background: var(--signal);
+  }
+
+  .hero-role .slash,
+  .hero-role-degree { display: none; }
+
+  .hero-summary {
+    max-width: 56ch;
+    font-size: clamp(15px, 1.08vw, 16.5px);
+    line-height: 1.62;
+  }
+
+  .hero-summary-lead { color: var(--paper); }
+  .hero-summary-tail { color: var(--bone-dim); }
+
+  .hero-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 28px;
+  }
+
+  .hero-ctas { width: auto; gap: 8px; }
+
+  .hero-socials {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 7px 22px;
+    justify-self: end;
+  }
+
+  .hero-facts {
+    position: relative;
+    padding-top: 18px;
+  }
+
+  .hero-facts::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 42px;
+    height: 1px;
+    background: var(--signal);
+  }
+
+  .hero-facts > div + div {
+    border-left: 1px solid var(--rule);
+    padding-left: clamp(18px, 2vw, 28px);
+  }
+
+}
+
+/* Keep the globe compact when laptop browser chrome is tall. */
+@media (min-width: 1024px) and (max-height: 640px) {
+  .hero-lede { padding-top: 10px; gap: 12px; }
+  .hero-role { margin-bottom: 6px; font-size: 9px; }
+  .hero-summary { font-size: 14px; line-height: 1.5; }
+  .hero-actions { gap: 12px; }
+  .hero-visual { height: clamp(300px, calc(100vh - 220px), 340px); }
+}
+
 @media (max-width: 380px) {
-  .hero-ctas { flex-direction: column; }
-  .hero-ctas .btn { width: 100%; }
   .about-facts { grid-template-columns: 1fr; }
   .about-facts .about-fact { border-right: 0; }
   .about-facts .about-fact:nth-child(2) { padding-top: 18px; }
   .about-fact:nth-child(2) { padding-top: 13px; }
+
+  .atlas-period,
+  .atlas-sub { display: none; }
+}
+
+/* Narrow phones with enough height keep stacked CTAs; short ones go side by side */
+@media (max-width: 380px) and (min-height: 741px) {
+  .hero-ctas { flex-direction: column; }
+  .hero-ctas .btn { width: 100%; }
+}
+
+@media (max-width: 340px) and (max-height: 740px) {
+  .hero-ctas .btn { padding: 0 7px; font-size: 11px; gap: 4px; }
 }
 
 /* ------------------------------------------------------------------

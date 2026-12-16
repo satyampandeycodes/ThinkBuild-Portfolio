@@ -18,18 +18,33 @@ import {
   ShaderMaterial,
   SphereGeometry,
   SRGBColorSpace,
-  TextureLoader,
+  Texture,
   Vector3,
   WebGLRenderer,
 } from 'three';
 import { indiaOutline } from '../data/indiaOutline';
 import { journeyChapters } from '../data/portfolioData';
+import { loadAtlasImage } from '../lib/globeAssets';
 
 const RADIUS = 1;
 const FRONT = new Vector3(0, 0, 1);
 const X_AXIS = new Vector3(1, 0, 0);
 const Y_AXIS = new Vector3(0, 1, 0);
 const DEG = Math.PI / 180;
+
+/* Hero framing: far enough back that the full sphere and its atmosphere stay
+   inside the stage, with a small margin for the glow. */
+const CAMERA_FOV = 38;
+const SPHERE_RADIUS = 1.035;
+const HERO_SPIN = 0.11;
+const HERO_PITCH = journeyChapters[0].coordinates[0] * DEG;
+
+/** Fit the whole sphere inside both axes, even in a tall/narrow column. */
+const heroDistanceFor = (aspect) => {
+  const vFov = CAMERA_FOV * DEG;
+  const hFov = 2 * Math.atan(Math.tan(vFov / 2) * Math.max(aspect, 0.2));
+  return (SPHERE_RADIUS * 1.05) / Math.sin(Math.min(vFov, hFov) / 2);
+};
 
 /** Nearest equivalent angle so the globe always takes the short way round. */
 const shortestAngle = (from, to) =>
@@ -165,11 +180,22 @@ function indiaLines(radius) {
   return { group, material };
 }
 
-export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
+export default function GlobeScene({
+  activeStep = 0,
+  reducedMotion = false,
+  mode = 'journey',
+  onReady,
+}) {
   const containerRef = useRef(null);
   const apiRef = useRef(null);
   const stepRef = useRef(activeStep);
   const reducedRef = useRef(reducedMotion);
+  const modeRef = useRef(mode);
+  const onReadyRef = useRef(onReady);
+
+  useEffect(() => {
+    onReadyRef.current = onReady;
+  }, [onReady]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -178,10 +204,10 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
     const mobile = window.matchMedia('(max-width: 767px)').matches;
     const renderer = new WebGLRenderer({
       alpha: true,
-      antialias: true,
+      antialias: !mobile,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.2 : 1.7));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.7));
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = SRGBColorSpace;
 
@@ -191,7 +217,7 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
     container.appendChild(canvas);
 
     const scene = new Scene();
-    const camera = new PerspectiveCamera(38, 1, 0.1, 50);
+    const camera = new PerspectiveCamera(CAMERA_FOV, 1, 0.1, 50);
     camera.position.set(0, 0, 4.2);
 
     const autoGroup = new Group();
@@ -202,11 +228,27 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
     autoGroup.add(dragGroup);
     dragGroup.add(worldGroup);
 
-    const texture = new TextureLoader().load('/globe/earth-lossy.webp', () => {
-      canvas.style.opacity = '1';
-      if (texture.image) texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-      renderFrame(0, true);
-    });
+    const markReady = () => onReadyRef.current?.();
+    let disposed = false;
+
+    /* A blank texture keeps the material valid while the shared atlas decodes.
+       The CSS placeholder beneath the canvas covers this first frame. */
+    const texture = new Texture();
+    loadAtlasImage()
+      .then((image) => {
+        if (disposed) return;
+        texture.image = image;
+        texture.needsUpdate = true;
+        texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+        container.dataset.loaded = 'true';
+        canvas.style.opacity = '1';
+        renderFrame(0, true);
+        markReady();
+      })
+      .catch(() => {
+        /* Keep the poster/placeholder visible rather than an endless loader. */
+        if (!disposed) markReady();
+      });
 
     const earthMaterial = new ShaderMaterial({
       uniforms: {
@@ -221,7 +263,7 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
     });
 
     const earth = new Mesh(
-      new SphereGeometry(RADIUS, mobile ? 64 : 96, mobile ? 48 : 64),
+      new SphereGeometry(RADIUS, mobile ? 48 : 96, mobile ? 36 : 64),
       earthMaterial
     );
     worldGroup.add(earth);
@@ -320,6 +362,7 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
     let currentPitch = 0;
     let targetDistance = 4.2;
     let currentDistance = 4.2;
+    let heroDistance = heroDistanceFor(1);
     let autoYaw = 0;
     let dragYaw = 0;
     let dragPitch = 0;
@@ -329,6 +372,7 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
     let visible = true;
     let labelAlpha = 0;
     let step = stepRef.current;
+    let hero = modeRef.current === 'hero';
     let elapsed = 0;
     let last = 0;
     let frame = 0;
@@ -429,14 +473,38 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
 
       elapsed += dt;
 
-      /* Very slow, constant yaw drift — the globe never looks frozen, but the
-         north-up orientation is untouched because it only spins about Y. */
-      if (!dragging) autoYaw += 0.018 * dt;
+      if (hero) {
+        /* The hero globe turns continuously. The journey view keeps its own
+           chapter-centred sway below, so this speed never leaks into it. */
+        if (!dragging && !reducedRef.current) {
+          currentYaw += HERO_SPIN * (dt || 0.016);
+          if (currentYaw > Math.PI * 2) currentYaw -= Math.PI * 2;
+        }
+        targetYaw = currentYaw;
+        targetPitch = HERO_PITCH;
+        autoYaw = damp(autoYaw, 0, 3, dt || 0.016);
+      } else if (!dragging) {
+        /* Slow sway around the chapter-centred view. Unlike an endless drift it
+           never carries the active pin toward the back of the globe, so the
+           selected location stays on the front-facing hemisphere while the card
+           for it is on screen. */
+        autoYaw = damp(autoYaw, Math.sin(elapsed * 0.16) * 0.24, 1.4, dt || 0.016);
+      }
       autoGroup.rotation.y = autoYaw;
 
       if (!dragging) {
-        dragYaw = damp(dragYaw, 0, 0.35, dt || 1);
-        dragPitch = damp(dragPitch, 0, 0.35, dt || 1);
+        /* If a drag has left the active pin round the back, unwind that offset
+           faster than the usual relaxed return so the card and marker stay
+           together. */
+        let returnRate = 0.35;
+        if (pin.visible) {
+          scene.updateMatrixWorld(true);
+          projected.copy(anchor).applyMatrix4(worldGroup.matrixWorld).normalize();
+          const facing = projected.dot(camera.position.clone().normalize());
+          if (facing < 0.32) returnRate = 1.8;
+        }
+        dragYaw = damp(shortestAngle(0, dragYaw), 0, returnRate, dt || 1);
+        dragPitch = damp(dragPitch, 0, returnRate, dt || 1);
         dragGroup.rotation.set(dragPitch, dragYaw, 0);
       }
 
@@ -497,6 +565,11 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
+      if (hero) {
+        heroDistance = heroDistanceFor(camera.aspect);
+        targetDistance = heroDistance;
+        currentDistance = heroDistance;
+      }
       renderFrame(0, true);
     };
 
@@ -519,35 +592,48 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
     document.addEventListener('visibilitychange', onVisibility);
 
     const onPointerMove = (event) => {
-      if (event.pointerType !== 'mouse') return;
-      const rect = container.getBoundingClientRect();
-      pointer = {
-        x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
-        y: ((event.clientY - rect.top) / rect.height) * 2 - 1,
-      };
-      if (dragging) {
-        const dx = event.clientX - lastPointer.x;
-        const dy = event.clientY - lastPointer.y;
-        lastPointer = { x: event.clientX, y: event.clientY };
-        dragYaw += dx * 0.0045;
-        dragPitch = Math.max(-0.7, Math.min(0.7, dragPitch + dy * 0.0045));
-        dragGroup.rotation.set(dragPitch, dragYaw, 0);
-        labelAlpha = 0;
+      if (event.pointerType === 'mouse') {
+        const rect = container.getBoundingClientRect();
+        pointer = {
+          x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
+          y: ((event.clientY - rect.top) / rect.height) * 2 - 1,
+        };
       }
+      if (!dragging) return;
+      const dx = event.clientX - lastPointer.x;
+      const dy = event.clientY - lastPointer.y;
+      lastPointer = { x: event.clientX, y: event.clientY };
+      const factor = event.pointerType === 'mouse' ? 0.0045 : 0.0062;
+      dragYaw += dx * factor;
+      dragPitch = Math.max(-0.7, Math.min(0.7, dragPitch + dy * factor));
+      dragGroup.rotation.set(dragPitch, dragYaw, 0);
+      labelAlpha = 0;
+      renderFrame(0, true);
     };
 
     const onPointerDown = (event) => {
-      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
       dragging = true;
       lastPointer = { x: event.clientX, y: event.clientY };
       container.dataset.dragging = 'true';
+      if (event.pointerType !== 'mouse') {
+        try {
+          container.setPointerCapture(event.pointerId);
+        } catch {
+          // Pointer capture is best-effort; dragging still works without it.
+        }
+      }
     };
 
-    const onPointerUp = () => {
+    const onPointerUp = (event) => {
+      if (event?.pointerId != null && container.hasPointerCapture?.(event.pointerId)) {
+        container.releasePointerCapture(event.pointerId);
+      }
       if (!dragging) return;
       dragging = false;
       container.dataset.dragging = 'false';
       labelAlpha = 1;
+      renderFrame(0, true);
     };
 
     container.addEventListener('pointermove', onPointerMove);
@@ -557,20 +643,61 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
     window.addEventListener('blur', onPointerUp);
 
     resize();
-    applyStep(stepRef.current, true);
-    /* On first arrival, ease the zoom into the focus instead of snapping. */
-    if (!reducedRef.current) {
-      currentYaw = targetYaw;
-      currentPitch = targetPitch;
-      applyOrientation();
-      currentDistance = targetDistance + 1.1;
-      camera.position.set(0, 0, currentDistance);
-      renderer.render(scene, camera);
+
+    const applyHero = (snap = false) => {
+      hero = true;
+      pin.visible = false;
+      pulse.visible = false;
+      halo.visible = false;
+      countryMaterial.opacity = 0.42;
+      label.style.display = 'none';
+      labelAlpha = 0;
+      targetDistance = heroDistance;
+      targetPitch = HERO_PITCH;
+      if (snap) {
+        currentPitch = HERO_PITCH;
+        targetYaw = currentYaw;
+        currentDistance = heroDistance;
+        autoYaw = 0;
+        autoGroup.rotation.y = 0;
+        applyOrientation();
+        camera.position.set(0, 0, currentDistance);
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      }
+    };
+
+    const enterJourney = (snap = false) => {
+      hero = false;
+      applyStep(step, snap || reducedRef.current);
+      labelAlpha = 0;
+    };
+
+    if (hero) {
+      currentYaw = -Math.PI / 2 - journeyChapters[0].coordinates[1] * DEG;
+      currentPitch = HERO_PITCH;
+      targetYaw = currentYaw;
+      applyHero(true);
+    } else {
+      applyStep(stepRef.current, true);
+      /* On first arrival, ease the zoom into the focus instead of snapping. */
+      if (!reducedRef.current) {
+        currentYaw = targetYaw;
+        currentPitch = targetPitch;
+        applyOrientation();
+        currentDistance = targetDistance + 1.1;
+        camera.position.set(0, 0, currentDistance);
+        renderer.render(scene, camera);
+      }
     }
     start();
 
     apiRef.current = {
       setStep: (next) => {
+        if (hero) {
+          step = Math.max(0, Math.min(journeyChapters.length - 1, next));
+          return;
+        }
         if (next === step) return;
         applyStep(next, reducedRef.current);
         labelAlpha = 0;
@@ -578,14 +705,28 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
       setReduced: (value) => {
         if (value) {
           stop();
-          applyStep(step, true);
+          if (hero) {
+            renderFrame(0, true);
+          } else {
+            applyStep(step, true);
+          }
         } else {
           start();
         }
       },
+      setMode: (next) => {
+        if (next === (hero ? 'hero' : 'journey')) return;
+        if (next === 'hero') {
+          applyHero(false);
+        } else {
+          enterJourney(false);
+        }
+        renderFrame(0, true);
+      },
     };
 
     return () => {
+      disposed = true;
       stop();
       resizeObserver.disconnect();
       intersection.disconnect();
@@ -620,6 +761,11 @@ export default function GlobeScene({ activeStep = 0, reducedMotion = false }) {
     reducedRef.current = reducedMotion;
     apiRef.current?.setReduced(reducedMotion);
   }, [reducedMotion]);
+
+  useEffect(() => {
+    modeRef.current = mode;
+    apiRef.current?.setMode(mode);
+  }, [mode]);
 
   return <div ref={containerRef} className="globe-canvas-wrap" aria-hidden="true" />;
 }
